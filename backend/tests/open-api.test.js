@@ -198,6 +198,17 @@ test('Markdown、HTML 清洗、重复块 ID 和附件引用约束', async () => 
     format: 'tiptap-json', document: { type: 'doc', content: [{ type: 'paragraph', attrs: { id: duplicate } }, { type: 'paragraph', attrs: { id: duplicate } }] },
   }).expect(422);
 
+  // 导入两个同类型相邻块（两个段落、两个列表项）时，每个块必须拿到各自的 ID
+  const beforeTwoParagraphs = await request(app).get(`/api/v1/documents/${doc.body.data.id}/content`).set(auth).expect(200);
+  await request(app).put(`/api/v1/documents/${doc.body.data.id}/content`).set(auth).set('If-Match', beforeTwoParagraphs.headers.etag)
+    .send({ format: 'markdown', content: '第一段\n\n第二段\n\n1. 甲\n2. 乙' }).expect(200);
+  const twoParagraphs = await request(app).get(`/api/v1/documents/${doc.body.data.id}/content`).set(auth).expect(200);
+  const blockIds = [];
+  const collectIds = (node) => { if (node.attrs?.id) blockIds.push(node.attrs.id); (node.content || []).forEach(collectIds); };
+  collectIds(twoParagraphs.body.data.document);
+  assert.equal(twoParagraphs.body.data.document.content.length, 3);
+  assert.equal(new Set(blockIds).size, blockIds.length);
+
   const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=', 'base64');
   const attachment = await request(app).post('/api/v1/attachments').set(auth).field('document_id', doc.body.data.id).attach('file', png, { filename: 'pixel.png', contentType: 'image/png' }).expect(201);
   await request(app).get(`/app-api/v1/attachments/${attachment.body.data.id}`).set(auth).expect(401);
