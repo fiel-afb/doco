@@ -1,0 +1,30 @@
+/* claude-like: tipografia do artefato do Claude web aplicada ao documento do doco */
+.doco-document-canvas{border:0!important;box-shadow:none!important;border-radius:0!important;max-width:none!important;margin:0!important;padding:40px 48px 120px 56px!important}
+.doco-document-canvas .ProseMirror{max-width:620px;font-size:16px;line-height:1.5;color:#fff}
+.doco-document-canvas .ProseMirror h1,.doco-document-canvas .ProseMirror h2,.doco-document-canvas .ProseMirror h3,.doco-document-canvas .ProseMirror h4{font-family:"Domine",Georgia,serif;font-weight:400;letter-spacing:0}
+.doco-document-canvas .ProseMirror h1{font-size:36px;line-height:1.2;margin:44px 0 12px}
+.doco-document-canvas .ProseMirror h2{font-size:24px;line-height:1.25;margin:40px 0 10px}
+.doco-document-canvas .ProseMirror h3{font-size:20px;line-height:1.3;margin:30px 0 8px}
+.doco-document-canvas .ProseMirror p{margin:0 0 14px}
+.doco-document-canvas .ProseMirror blockquote{border-left:2px solid rgba(255,255,255,.45);padding-left:16px;margin:0 0 14px;color:rgba(255,255,255,.88)}
+.doco-document-canvas .ProseMirror ul,.doco-document-canvas .ProseMirror ol{margin:0 0 14px;padding-left:24px}
+.doco-document-canvas .ProseMirror li{margin:4px 0}
+.doco-document-canvas .ProseMirror pre{font-size:14px;line-height:1.5;border-radius:8px;padding:14px 16px;margin:0 0 16px;background:rgba(255,255,255,.06)}
+.doco-document-canvas .ProseMirror code{font-size:14px}
+.doco-document-canvas .ProseMirror hr{border:0;border-top:1px solid rgba(255,255,255,.2);margin:28px 0}
+.doco-document-canvas textarea.doco-document-title{font-family:"Domine",Georgia,serif!important;font-weight:400!important;font-size:38px!important;line-height:1.15!important;max-width:620px;margin:0 0 18px!important;color:#fff}
+.doco-document-canvas .toc-aside{display:none}
+/* bloco de código como no Claude: sem borda, fundo sutil, chip de linguagem sempre visível, copiar só no hover */
+.doco-document-canvas .ProseMirror .code-block{position:relative;border:0!important;background:#2a2a2a!important;border-radius:8px;margin:10px 0 18px;overflow:visible}
+.doco-document-canvas .ProseMirror .code-block>div:first-child{position:absolute;top:8px;left:10px;right:10px;z-index:2;display:flex;justify-content:space-between;align-items:center;background:transparent!important;border:0!important;padding:0!important;margin:0}
+.doco-document-canvas .ProseMirror .code-block>div:first-child>div:first-child{gap:0}
+.doco-document-canvas .ProseMirror .code-block>div:first-child>div:first-child svg{display:none}
+.doco-document-canvas .ProseMirror .code-block>div:first-child select{font:500 12px/1 Inter,system-ui,sans-serif;color:#fff;background:transparent;border:1px solid rgba(255,255,255,.55)!important;border-radius:6px;padding:4px 8px;cursor:pointer;opacity:.9;field-sizing:content;width:auto;min-width:0;max-width:140px;text-overflow:ellipsis;text-transform:capitalize}
+.doco-document-canvas .ProseMirror .code-block>div:first-child>div:last-child{opacity:0;transition:opacity .15s}
+.doco-document-canvas .ProseMirror .code-block:hover>div:first-child>div:last-child,.doco-document-canvas .ProseMirror .code-block:focus-within>div:first-child>div:last-child{opacity:1}
+.doco-document-canvas .ProseMirror .code-block>div:first-child>div:last-child>button:first-child,.doco-document-canvas .ProseMirror .code-block>div:first-child>div:last-child>div{display:none}
+.doco-document-canvas .ProseMirror .code-block>div:first-child>div:last-child>button:last-child{font-size:0;color:#fff;padding:4px;border:1px solid rgba(255,255,255,.35);border-radius:6px;background:transparent}
+.doco-document-canvas .ProseMirror .code-block>div:first-child>div:last-child>button:last-child svg{width:15px;height:15px}
+.doco-document-canvas .ProseMirror .code-block pre{padding:34px 16px 14px!important;font-size:14px;line-height:1.55;background:transparent!important;border:0!important}
+.doco-document-canvas .ProseMirror :not(pre)>code{background:rgba(255,255,255,.08);border-radius:4px;padding:1px 5px;font-size:14px}
+.doco-document-canvas .ProseMirror .code-block>div:first-child select option{text-transform:none;background:#2a2a2a;color:#fff}
