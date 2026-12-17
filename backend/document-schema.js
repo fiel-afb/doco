@@ -141,7 +141,8 @@ export function normalizeAndValidateDocument(input, { rejectDuplicateIds = true 
     if (!BLOCK_TYPES.includes(node.type)) return;
     node.attrs ||= {};
     if (!node.attrs.id) {
-      node.attrs.id = createBlockId();
+      // 解析器生成的同类节点共享同一个默认 attrs 对象，ID 必须写到新对象上
+      node.attrs = { ...node.attrs, id: createBlockId() };
       changed = true;
     } else if (!/^block_[0-9A-HJKMNP-TV-Z]{26}$/.test(node.attrs.id)) {
       throw new ApiError(422, 'invalid_block_id', `块 ID 非法: ${node.attrs.id}`);
