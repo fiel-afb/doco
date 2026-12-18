@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./themes/claude-like/claude-like.css";
 
 @theme {
   --color-primary-50: #fbe9e0;
