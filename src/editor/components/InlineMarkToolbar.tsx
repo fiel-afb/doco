@@ -174,15 +174,15 @@ export const InlineMarkToolbar = ({ editor }: { editor: Editor }) => {
             {mark.type === 'code' && (
                 <>
                     <span className="px-1.5 py-1 text-gray-400 flex items-center gap-1">
-                        <Code className="w-3 h-3" /> 行内代码
+                        <Code className="w-3 h-3" /> Código em linha
                     </span>
                     <div className="w-px h-4 bg-gray-200" />
                     <button
                         onClick={handleRemoveCode}
                         className="flex items-center gap-1 px-1.5 py-1 text-gray-500 hover:text-red-500 hover:bg-red-50 rounded transition-colors"
-                        title="移除代码样式 (⌘E)"
+                        title="Remover estilo de código (⌘E)"
                     >
-                        <X className="w-3 h-3" /> 移除
+                        <X className="w-3 h-3" /> Remover
                     </button>
                 </>
             )}
@@ -190,15 +190,15 @@ export const InlineMarkToolbar = ({ editor }: { editor: Editor }) => {
             {mark.type === 'highlight' && (
                 <>
                     <span className="px-1.5 py-1 text-gray-400 flex items-center gap-1">
-                        <Highlighter className="w-3 h-3" /> 高亮
+                        <Highlighter className="w-3 h-3" /> Destaque
                     </span>
                     <div className="w-px h-4 bg-gray-200" />
                     <button
                         onClick={handleRemoveHighlight}
                         className="flex items-center gap-1 px-1.5 py-1 text-gray-500 hover:text-red-500 hover:bg-red-50 rounded transition-colors"
-                        title="移除高亮 (⌘⇧H)"
+                        title="Remover destaque (⌘⇧H)"
                     >
-                        <X className="w-3 h-3" /> 移除
+                        <X className="w-3 h-3" /> Remover
                     </button>
                 </>
             )}
@@ -213,21 +213,21 @@ export const InlineMarkToolbar = ({ editor }: { editor: Editor }) => {
                     <button
                         onClick={handleEditLink}
                         className="flex items-center gap-1 px-1.5 py-1 text-gray-500 hover:text-blue-600 hover:bg-blue-50 rounded transition-colors"
-                        title="编辑链接"
+                        title="Editar link"
                     >
                         <Pencil className="w-3 h-3" />
                     </button>
                     <button
                         onClick={handleCopyLink}
                         className="flex items-center gap-1 px-1.5 py-1 text-gray-500 hover:text-blue-600 hover:bg-blue-50 rounded transition-colors"
-                        title="复制链接"
+                        title="Copiar link"
                     >
                         <Copy className="w-3 h-3" />
                     </button>
                     <button
                         onClick={handleOpenLink}
                         className="flex items-center gap-1 px-1.5 py-1 text-gray-500 hover:text-blue-600 hover:bg-blue-50 rounded transition-colors"
-                        title="打开链接"
+                        title="Abrir link"
                     >
                         <ExternalLink className="w-3 h-3" />
                     </button>
@@ -235,7 +235,7 @@ export const InlineMarkToolbar = ({ editor }: { editor: Editor }) => {
                     <button
                         onClick={handleRemoveLink}
                         className="flex items-center gap-1 px-1.5 py-1 text-gray-500 hover:text-red-500 hover:bg-red-50 rounded transition-colors"
-                        title="移除链接"
+                        title="Remover link"
                     >
                         <X className="w-3 h-3" />
                     </button>

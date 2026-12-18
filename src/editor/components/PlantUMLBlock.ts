@@ -38,7 +38,7 @@ export const PlantUMLBlock = Node.create<PlantUMLBlockOptions>({
     addAttributes() {
         return {
             code: {
-                default: '@startuml\nAlice -> Bob: 你好\nBob --> Alice: 你好!\n@enduml',
+                default: '@startuml\nAlice -> Bob: Olá\nBob --> Alice: Olá!\n@enduml',
                 parseHTML: element => element.getAttribute('data-code'),
                 renderHTML: attributes => ({
                     'data-code': attributes.code,

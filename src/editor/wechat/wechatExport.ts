@@ -15,13 +15,13 @@ export interface WechatTheme {
 }
 
 export const WECHAT_THEMES: WechatTheme[] = [
-    { id: 'default', name: '默认紫', css: defaultCss },
-    { id: 'apple', name: 'Apple 风', css: appleCss },
-    { id: 'blue', name: '蓝色', css: blueCss },
-    { id: 'green', name: '绿色', css: greenCss },
-    { id: 'notion', name: 'Notion 风', css: notionCss },
-    { id: 'vibrant', name: '多彩', css: vibrantCss },
-    { id: 'dark', name: '深色', css: darkCss },
+    { id: 'default', name: 'Roxo padrão', css: defaultCss },
+    { id: 'apple', name: 'Estilo Apple', css: appleCss },
+    { id: 'blue', name: 'Azul', css: blueCss },
+    { id: 'green', name: 'Verde', css: greenCss },
+    { id: 'notion', name: 'Estilo Notion', css: notionCss },
+    { id: 'vibrant', name: 'Colorido', css: vibrantCss },
+    { id: 'dark', name: 'Escuro', css: darkCss },
 ]
 
 /**

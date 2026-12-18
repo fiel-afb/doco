@@ -21,7 +21,7 @@ export const CodeBlockComponent = ({ node, updateAttributes, extension }: any) =
                         value={currentLang}
                         onChange={event => updateAttributes({ language: event.target.value })}
                     >
-                        <option value="null">自动识别</option>
+                        <option value="null">Automático</option>
                         {languages.map((lang: string, index: number) => (
                             <option key={index} value={lang}>
                                 {lang}
@@ -37,7 +37,7 @@ export const CodeBlockComponent = ({ node, updateAttributes, extension }: any) =
                         contentEditable={false}
                     >
                         <WrapText className="w-3.5 h-3.5" />
-                        <span>自动换行</span>
+                        <span>Quebra automática de linha</span>
                     </button>
                     <div className="w-[1px] h-3.5 bg-gray-300"></div>
                     <button
@@ -51,7 +51,7 @@ export const CodeBlockComponent = ({ node, updateAttributes, extension }: any) =
                         contentEditable={false}
                     >
                         <Copy className={`w-3.5 h-3.5 ${copied ? 'text-green-500' : ''}`} />
-                        <span className={copied ? 'text-green-600' : ''}>{copied ? '已复制' : '复制'}</span>
+                        <span className={copied ? 'text-green-600' : ''}>{copied ? 'Copiado' : 'Copiar'}</span>
                     </button>
                 </div>
             </div>

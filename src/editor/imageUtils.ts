@@ -9,7 +9,7 @@ export function fileToDataUrl(file: File): Promise<string> {
     return new Promise((resolve, reject) => {
         const reader = new FileReader()
         reader.onload = () => resolve(String(reader.result || ''))
-        reader.onerror = () => reject(reader.error || new Error('图片读取失败'))
+        reader.onerror = () => reject(reader.error || new Error('Falha ao ler a imagem'))
         reader.readAsDataURL(file)
     })
 }
@@ -30,8 +30,8 @@ export function pastedGifSource(html: string): string | null {
 
 export async function gifFileFromSource(src: string): Promise<File> {
     const response = await fetch(src)
-    if (!response.ok) throw new Error('无法读取粘贴的 GIF')
+    if (!response.ok) throw new Error('Não foi possível ler o GIF colado')
     const blob = await response.blob()
-    if (blob.type && blob.type !== 'image/gif') throw new Error('粘贴内容不是 GIF')
+    if (blob.type && blob.type !== 'image/gif') throw new Error('O conteúdo colado não é um GIF')
     return new File([blob], 'pasted.gif', { type: 'image/gif' })
 }

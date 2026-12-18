@@ -96,7 +96,7 @@ export function PasteMarkdownDialog({ visible, text, onChoice }: {
         <div className="paste-md-dialog-overlay" onClick={() => onChoice(false)}>
             <div className="paste-md-dialog" onClick={e => e.stopPropagation()}>
                 <div className="paste-md-dialog-title">
-                    检测到 Markdown 格式
+                    Formato Markdown detectado
                 </div>
                 <div className="paste-md-dialog-preview">
                     <code>{preview}{hasMore ? '\n...' : ''}</code>
@@ -106,13 +106,13 @@ export function PasteMarkdownDialog({ visible, text, onChoice }: {
                         className="paste-md-btn paste-md-btn-primary"
                         onClick={() => onChoice(true)}
                     >
-                        转换为正文
+                        Converter em texto formatado
                     </button>
                     <button
                         className="paste-md-btn paste-md-btn-secondary"
                         onClick={() => onChoice(false)}
                     >
-                        以代码块插入
+                        Inserir como bloco de código
                     </button>
                 </div>
             </div>

@@ -95,7 +95,7 @@ export const DocoEditor = forwardRef<DocoEditorRef, DocoEditorProps>(({
                     return
                 }
                 if (message.type === 'doco:quota-error') {
-                    setLimitMessage(message.message || '文档已达到容量上限')
+                    setLimitMessage(message.message || 'O documento atingiu o limite de capacidade')
                     return
                 }
                 if (message.type !== 'doco:save-result' || message.requestId !== saveRequestRef.current) return
@@ -224,14 +224,14 @@ export const DocoEditor = forwardRef<DocoEditorRef, DocoEditorProps>(({
     }, [])
 
     const handleDocumentLimit = useCallback((limit: number) => {
-        setLimitMessage(`正文最多允许 ${limit.toLocaleString()} 个非空白可见字符`)
+        setLimitMessage(`O texto permite no máximo ${limit.toLocaleString()} caracteres visíveis`)
     }, [])
 
     const uploadImage = useCallback((file: File) => uploadEditorImage(file, docId), [docId])
 
     const extensions = useMemo(() => {
         return createDocoEditorExtensions({
-            placeholder: placeholderText || '输入 / 唤起菜单，或直接开始写作...',
+            placeholder: placeholderText || 'Digite / para abrir o menu, ou comece a escrever...',
             uploadImage,
             resolveImageSrc: resolveDocoImageSrc,
             undoRedo: !isCollaborative,
@@ -268,7 +268,7 @@ export const DocoEditor = forwardRef<DocoEditorRef, DocoEditorProps>(({
                         type: 'image',
                         attrs: { src: image.src, attachmentId: image.id },
                     }).run()
-                }).catch((error) => alert(error instanceof Error ? error.message : '图片上传失败'))
+                }).catch((error) => alert(error instanceof Error ? error.message : 'Falha ao enviar a imagem'))
                 return true
             },
             handlePaste(view, event) {
@@ -296,7 +296,7 @@ export const DocoEditor = forwardRef<DocoEditorRef, DocoEditorProps>(({
                                     type: 'image', attrs: { src: gifSource },
                                 }).run()
                             } else {
-                                alert(error instanceof Error ? error.message : 'GIF 粘贴失败')
+                                alert(error instanceof Error ? error.message : 'Falha ao colar o GIF')
                             }
                         })
                     return true
@@ -312,7 +312,7 @@ export const DocoEditor = forwardRef<DocoEditorRef, DocoEditorProps>(({
                                 type: 'image',
                                 attrs: { src: image.src, attachmentId: image.id },
                             }).run()
-                        }).catch((error) => alert(error instanceof Error ? error.message : '图片上传失败'))
+                        }).catch((error) => alert(error instanceof Error ? error.message : 'Falha ao enviar a imagem'))
                         return true
                     }
                 }
@@ -498,8 +498,8 @@ export const DocoEditor = forwardRef<DocoEditorRef, DocoEditorProps>(({
                         type="button"
                         onClick={() => setImportOpen(value => !value)}
                         className="document-title-action-menu"
-                        title="导入文档"
-                        aria-label="导入文档"
+                        title="Importar documento"
+                        aria-label="Importar documento"
                         aria-haspopup="menu"
                         aria-expanded={importOpen}
                     >
@@ -508,7 +508,7 @@ export const DocoEditor = forwardRef<DocoEditorRef, DocoEditorProps>(({
                     </button>
                     {importOpen && (
                         <div className="doco-menu absolute right-0 top-full z-50 mt-2 min-w-44 rounded-lg p-1 shadow-lg" role="menu">
-                            <button type="button" role="menuitem" onClick={() => { onImportRequest?.('doco'); setImportOpen(false) }} className="w-full rounded-md px-3 py-2 text-left text-sm hover:bg-gray-100">Doco（无损副本）</button>
+                            <button type="button" role="menuitem" onClick={() => { onImportRequest?.('doco'); setImportOpen(false) }} className="w-full rounded-md px-3 py-2 text-left text-sm hover:bg-gray-100">Doco (cópia sem perdas)</button>
                             <button type="button" role="menuitem" onClick={() => { onImportRequest?.('document'); setImportOpen(false) }} className="w-full rounded-md px-3 py-2 text-left text-sm hover:bg-gray-100">Markdown / Word / PDF</button>
                         </div>
                     )}
@@ -518,8 +518,8 @@ export const DocoEditor = forwardRef<DocoEditorRef, DocoEditorProps>(({
                         type="button"
                         onClick={() => setExportOpen(value => !value)}
                         className="document-title-action-menu"
-                        title="导出文档"
-                        aria-label="导出文档"
+                        title="Exportar documento"
+                        aria-label="Exportar documento"
                         aria-haspopup="menu"
                         aria-expanded={exportOpen}
                     >
@@ -563,7 +563,7 @@ export const DocoEditor = forwardRef<DocoEditorRef, DocoEditorProps>(({
                         if (isPersistenceReady) editor?.commands.focus('start')
                     }
                 }}
-                placeholder="无标题"
+                placeholder="Sem título"
                 rows={1}
                 className="doco-document-title mb-4 w-full resize-none overflow-hidden border-none bg-transparent pr-32 text-2xl font-bold leading-snug outline-none sm:text-3xl"
             />
@@ -589,7 +589,7 @@ export const DocoEditor = forwardRef<DocoEditorRef, DocoEditorProps>(({
                     <div
                         className="absolute inset-0 min-h-[500px] animate-pulse rounded-lg bg-gray-50/60"
                         role="status"
-                        aria-label="正在恢复本地文档"
+                        aria-label="Restaurando documento local"
                     />
                 )}
             </div>
@@ -612,14 +612,14 @@ export const DocoEditor = forwardRef<DocoEditorRef, DocoEditorProps>(({
             {/* 底部状态栏 */}
             <div className="mt-6 pt-4 border-t border-gray-100 flex items-center text-xs text-gray-400">
                 <span className={wordCount >= DOCUMENT_CHARACTER_LIMIT * 0.8 ? 'text-amber-600' : ''}>
-                    {wordCount.toLocaleString()} / {DOCUMENT_CHARACTER_LIMIT.toLocaleString()} 字
+                    {wordCount.toLocaleString()} / {DOCUMENT_CHARACTER_LIMIT.toLocaleString()} caracteres
                 </span>
                 {limitMessage && <span className="ml-3 text-red-500" role="alert">{limitMessage}</span>}
                 {saveStatus !== 'idle' && (
                     <span className={`ml-auto ${saveStatus === 'error' ? 'text-red-500' : ''}`} role="status">
-                        {saveStatus === 'saving' && '正在保存…'}
-                        {saveStatus === 'saved' && '已保存到后端'}
-                        {saveStatus === 'error' && '保存失败，请检查连接'}
+                        {saveStatus === 'saving' && 'Salvando…'}
+                        {saveStatus === 'saved' && 'Salvo no servidor'}
+                        {saveStatus === 'error' && 'Falha ao salvar, verifique a conexão'}
                     </span>
                 )}
             </div>

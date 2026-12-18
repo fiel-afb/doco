@@ -45,8 +45,8 @@ export const CommandList = forwardRef((props: any, ref) => {
     if (!props.items.length) return null
 
     return (
-        <div className="doco-command-menu" role="listbox" aria-label="插入内容">
-            <div className="doco-command-menu-heading">基础内容</div>
+        <div className="doco-command-menu" role="listbox" aria-label="Inserir conteúdo">
+            <div className="doco-command-menu-heading">Conteúdo básico</div>
             {props.items.map((item: any, index: number) => (
                 <button
                     type="button"

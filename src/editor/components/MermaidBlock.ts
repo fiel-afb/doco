@@ -10,7 +10,7 @@ export const MermaidBlock = Node.create({
     addAttributes() {
         return {
             code: {
-                default: 'graph TD\n  A[开始] --> B[核心处理]\n  B --> C[结束]',
+                default: 'graph TD\n  A[Início] --> B[Processamento]\n  B --> C[Fim]',
                 parseHTML: element => element.getAttribute('data-code'),
                 renderHTML: attributes => {
                     return {

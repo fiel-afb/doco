@@ -2,13 +2,13 @@ import { NodeViewWrapper, NodeViewContent } from '@tiptap/react'
 import { useState, useRef } from 'react'
 
 const CALLOUT_PRESETS: { emoji: string; color: string; label: string }[] = [
-    { emoji: '💡', color: 'blue', label: '提示' },
-    { emoji: '⚠️', color: 'yellow', label: '警告' },
-    { emoji: '❌', color: 'red', label: '危险' },
-    { emoji: '✅', color: 'green', label: '成功' },
-    { emoji: '📝', color: 'gray', label: '备注' },
-    { emoji: '🔥', color: 'orange', label: '重要' },
-    { emoji: '💜', color: 'purple', label: '灵感' },
+    { emoji: '💡', color: 'blue', label: 'Dica' },
+    { emoji: '⚠️', color: 'yellow', label: 'Aviso' },
+    { emoji: '❌', color: 'red', label: 'Perigo' },
+    { emoji: '✅', color: 'green', label: 'Sucesso' },
+    { emoji: '📝', color: 'gray', label: 'Nota' },
+    { emoji: '🔥', color: 'orange', label: 'Importante' },
+    { emoji: '💜', color: 'purple', label: 'Ideia' },
 ]
 
 export function CalloutComponent({ node, updateAttributes }: any) {

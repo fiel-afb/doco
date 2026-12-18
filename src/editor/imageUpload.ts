@@ -21,7 +21,7 @@ export async function uploadEditorImage(file: File, docId: string): Promise<Uplo
         body: formData,
     })
     const body = await response.json().catch(() => null)
-    if (!response.ok) throw new Error(body?.error || '图片上传失败')
+    if (!response.ok) throw new Error(body?.error || 'Falha ao enviar a imagem')
 
     return {
         id: body.id,

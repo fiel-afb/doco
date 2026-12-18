@@ -174,10 +174,10 @@ export const TableToolbar = ({ editor }: { editor: Editor }) => {
                     }}
                 >
                     <TableMenu items={[
-                        { icon: ArrowLeftToLine, label: '向左插入列', action: () => { editor.chain().focus().addColumnBefore().run(); closeAll() } },
-                        { icon: ArrowRightToLine, label: '向右插入列', action: () => { editor.chain().focus().addColumnAfter().run(); closeAll() } },
+                        { icon: ArrowLeftToLine, label: 'Inserir coluna à esquerda', action: () => { editor.chain().focus().addColumnBefore().run(); closeAll() } },
+                        { icon: ArrowRightToLine, label: 'Inserir coluna à direita', action: () => { editor.chain().focus().addColumnAfter().run(); closeAll() } },
                         null,
-                        { icon: Trash2, label: '删除列', danger: true, action: () => { editor.chain().focus().deleteColumn().run(); closeAll() } },
+                        { icon: Trash2, label: 'Excluir coluna', danger: true, action: () => { editor.chain().focus().deleteColumn().run(); closeAll() } },
                     ]} />
                 </div>
             )}
@@ -194,10 +194,10 @@ export const TableToolbar = ({ editor }: { editor: Editor }) => {
                     }}
                 >
                     <TableMenu items={[
-                        { icon: ArrowUpToLine, label: '向上插入行', action: () => { editor.chain().focus().addRowBefore().run(); closeAll() } },
-                        { icon: ArrowDownToLine, label: '向下插入行', action: () => { editor.chain().focus().addRowAfter().run(); closeAll() } },
+                        { icon: ArrowUpToLine, label: 'Inserir linha acima', action: () => { editor.chain().focus().addRowBefore().run(); closeAll() } },
+                        { icon: ArrowDownToLine, label: 'Inserir linha abaixo', action: () => { editor.chain().focus().addRowAfter().run(); closeAll() } },
                         null,
-                        { icon: Trash2, label: '删除行', danger: true, action: () => { editor.chain().focus().deleteRow().run(); closeAll() } },
+                        { icon: Trash2, label: 'Excluir linha', danger: true, action: () => { editor.chain().focus().deleteRow().run(); closeAll() } },
                     ]} />
                 </div>
             )}

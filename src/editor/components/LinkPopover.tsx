@@ -86,13 +86,13 @@ export const LinkPopover = ({ editor, pos, initialUrl = '', onClose, isEdit = fa
                 value={url}
                 onChange={e => setUrl(e.target.value)}
                 onKeyDown={handleKeyDown}
-                placeholder="输入链接地址..."
+                placeholder="Digite o endereço do link..."
                 className="w-56 px-1.5 py-0.5 text-sm border-none outline-none bg-transparent text-gray-700 placeholder:text-gray-300"
             />
             <button
                 onClick={handleConfirm}
                 className="p-1 text-gray-500 hover:text-green-600 hover:bg-green-50 rounded transition-colors"
-                title="确认 (Enter)"
+                title="Confirmar (Enter)"
             >
                 <Check className="w-3.5 h-3.5" />
             </button>
@@ -100,7 +100,7 @@ export const LinkPopover = ({ editor, pos, initialUrl = '', onClose, isEdit = fa
                 <button
                     onClick={handleRemove}
                     className="p-1 text-gray-500 hover:text-red-500 hover:bg-red-50 rounded transition-colors"
-                    title="移除链接"
+                    title="Remover link"
                 >
                     <Trash2 className="w-3.5 h-3.5" />
                 </button>
@@ -108,7 +108,7 @@ export const LinkPopover = ({ editor, pos, initialUrl = '', onClose, isEdit = fa
             <button
                 onClick={() => { editor.commands.focus(); onClose() }}
                 className="p-1 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded transition-colors"
-                title="取消 (Esc)"
+                title="Cancelar (Esc)"
             >
                 <X className="w-3.5 h-3.5" />
             </button>

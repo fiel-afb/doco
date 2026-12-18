@@ -89,9 +89,9 @@ function ImageToolbar({ align, onAlign, onDelete }: {
     onDelete: () => void
 }) {
     const buttons = [
-        { icon: AlignLeft, value: 'left', tooltip: '靠左' },
-        { icon: AlignCenter, value: 'center', tooltip: '居中' },
-        { icon: AlignRight, value: 'right', tooltip: '靠右' },
+        { icon: AlignLeft, value: 'left', tooltip: 'Alinhar à esquerda' },
+        { icon: AlignCenter, value: 'center', tooltip: 'Centralizar' },
+        { icon: AlignRight, value: 'right', tooltip: 'Alinhar à direita' },
     ]
 
     return (
@@ -110,7 +110,7 @@ function ImageToolbar({ align, onAlign, onDelete }: {
             <button
                 onClick={(e) => { e.preventDefault(); onDelete() }}
                 className="image-toolbar-btn text-red-500 hover:bg-red-50"
-                title="删除"
+                title="Excluir"
             >
                 <Trash2 className="w-4 h-4" />
             </button>

@@ -17,7 +17,7 @@ export default function PasswordLogin() {
       if (mode === 'register') await signUpWithPassword(email.trim(), password)
       else await signInWithPassword(email.trim(), password)
     } catch (err) {
-      setError(err instanceof Error ? err.message : '操作失败')
+      setError(err instanceof Error ? err.message : 'Falha na operação')
     } finally {
       setSubmitting(false)
     }
@@ -26,16 +26,16 @@ export default function PasswordLogin() {
   return (
     <form className="lp-login-password" onSubmit={submit}>
       <div className="lp-login-switch">
-        <button type="button" className={mode === 'login' ? 'is-active' : ''} onClick={() => { setMode('login'); setError('') }}>密码登录</button>
-        <button type="button" className={mode === 'register' ? 'is-active' : ''} onClick={() => { setMode('register'); setError('') }}>注册新账号</button>
+        <button type="button" className={mode === 'login' ? 'is-active' : ''} onClick={() => { setMode('login'); setError('') }}>Entrar com senha</button>
+        <button type="button" className={mode === 'register' ? 'is-active' : ''} onClick={() => { setMode('register'); setError('') }}>Criar conta</button>
       </div>
-      <label htmlFor="pw-email">邮箱地址</label>
+      <label htmlFor="pw-email">Endereço de e-mail</label>
       <input id="pw-email" type="email" className="lp-login-input" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" required />
-      <label htmlFor="pw-password">密码{mode === 'register' ? '（至少 8 位）' : ''}</label>
+      <label htmlFor="pw-password">Senha{mode === 'register' ? ' (mínimo 8 caracteres)' : ''}</label>
       <input id="pw-password" type="password" className="lp-login-input" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete={mode === 'register' ? 'new-password' : 'current-password'} required />
       {error && <p className="lp-login-error">{error}</p>}
       <button type="submit" className="lp-login-submit" disabled={submitting}>
-        {submitting ? '处理中…' : mode === 'register' ? '注册并登录' : '登录'}
+        {submitting ? 'Processando…' : mode === 'register' ? 'Cadastrar e entrar' : 'Entrar'}
       </button>
     </form>
   )

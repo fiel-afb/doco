@@ -38,7 +38,7 @@ export function DocHistory({ docId, onClose, onRestore }: DocHistoryProps) {
   }, [docId]);
 
   const handleRestore = async (updateId: number) => {
-    if (!confirm('确定要恢复到此版本吗？当前内容将被覆盖。')) return;
+    if (!confirm('Restaurar esta versão? O conteúdo atual será substituído.')) return;
 
     await apiFetch(`/docs/${docId}/restore/${updateId}`, {
       method: 'POST'
@@ -49,7 +49,7 @@ export function DocHistory({ docId, onClose, onRestore }: DocHistoryProps) {
   };
 
   const handleCompact = async () => {
-    if (!confirm('压缩会合并所有历史记录为一个快照，确定继续？')) return;
+    if (!confirm('A compactação junta todo o histórico em um único snapshot. Continuar?')) return;
     setCompacting(true);
     try {
       await apiFetch(`/docs/${docId}/compact`, { method: 'POST' });
@@ -99,8 +99,8 @@ export function DocHistory({ docId, onClose, onRestore }: DocHistoryProps) {
               <Clock className="w-5 h-5 text-blue-600" />
             </div>
             <div>
-              <h2 className="text-lg font-semibold">文档历史</h2>
-              <p className="text-xs text-gray-500">{versions.length} 个版本</p>
+              <h2 className="text-lg font-semibold">Histórico do documento</h2>
+              <p className="text-xs text-gray-500">{versions.length} versões</p>
             </div>
           </div>
           <button
@@ -124,18 +124,18 @@ export function DocHistory({ docId, onClose, onRestore }: DocHistoryProps) {
             className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-200 rounded-lg hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
           >
             <Archive className="w-4 h-4" />
-            {compacting ? '压缩中...' : '压缩'}
+            {compacting ? 'Compactando...' : 'Compactar'}
           </button>
         </div>
 
         <div ref={listRef} className="flex-1 overflow-y-auto px-6 py-4">
           {loading ? (
             <div className="flex items-center justify-center py-12">
-              <div className="text-gray-400">加载中...</div>
+              <div className="text-gray-400">Carregando...</div>
             </div>
           ) : versions.length === 0 ? (
             <div className="flex items-center justify-center py-12">
-              <div className="text-gray-400">暂无历史记录</div>
+              <div className="text-gray-400">Sem histórico</div>
             </div>
           ) : (
             <div className="space-y-3">
@@ -149,14 +149,14 @@ export function DocHistory({ docId, onClose, onRestore }: DocHistoryProps) {
                   >
                     <div className="flex items-center gap-4">
                       <div className="w-12 h-12 rounded-lg bg-white border border-gray-200 flex items-center justify-center text-sm font-semibold text-gray-600">
-                        {idx === 0 ? '最新' : `#${versions.length - idx}`}
+                        {idx === 0 ? 'Mais recente' : `#${versions.length - idx}`}
                       </div>
                       <div>
                         <div className="text-sm font-medium text-gray-900">
-                          {idx === 0 ? '当前版本' : isToday ? '今天' : date.toLocaleDateString('zh-CN', { month: 'long', day: 'numeric' })}
+                          {idx === 0 ? 'Versão atual' : isToday ? 'Hoje' : date.toLocaleDateString('pt-BR', { month: 'long', day: 'numeric' })}
                         </div>
                         <div className="text-xs text-gray-500 mt-0.5">
-                          {date.toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' })}
+                          {date.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}
                         </div>
                       </div>
                     </div>
@@ -166,7 +166,7 @@ export function DocHistory({ docId, onClose, onRestore }: DocHistoryProps) {
                         className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 opacity-0 group-hover:opacity-100 transition-all"
                       >
                         <RotateCcw className="w-4 h-4" />
-                        恢复
+                        Restaurar
                       </button>
                     )}
                   </div>

@@ -159,7 +159,7 @@ export function TableOfContents({ editor, headingNumbered }: { editor: Editor; h
       >
         <div className="flex items-center gap-1.5 text-xs font-medium text-gray-400 uppercase tracking-wider mb-3 px-2">
           <List size={14} />
-          <span>目录</span>
+          <span>Sumário</span>
         </div>
         <ul className="space-y-0.5">
           {items.map((item, index) => (
@@ -179,7 +179,7 @@ export function TableOfContents({ editor, headingNumbered }: { editor: Editor; h
                 {headingNumbered && (
                   <span className="text-gray-400 mr-1">{getNumbering(index)}</span>
                 )}
-                {item.text || '(空标题)'}
+                {item.text || '(título vazio)'}
               </button>
             </li>
           ))}

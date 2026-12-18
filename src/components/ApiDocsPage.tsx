@@ -35,7 +35,7 @@ export function ApiDocsPage() {
   }, [])
 
   useEffect(() => {
-    document.title = 'Doco 开放 API 文档'
+    document.title = 'Documentação da API aberta do Doco'
     const alternate = document.createElement('link')
     alternate.rel = 'alternate'
     alternate.type = 'text/markdown'
@@ -45,13 +45,13 @@ export function ApiDocsPage() {
     const controller = new AbortController()
     fetch(MARKDOWN_URL, { signal: controller.signal })
       .then((response) => {
-        if (!response.ok) throw new Error(`文档加载失败（${response.status}）`)
+        if (!response.ok) throw new Error(`Falha ao carregar a documentação (${response.status})`)
         return response.text()
       })
       .then(setMarkdown)
       .catch((reason) => {
         if (reason instanceof DOMException && reason.name === 'AbortError') return
-        setError(reason instanceof Error ? reason.message : '文档加载失败')
+        setError(reason instanceof Error ? reason.message : 'Falha ao carregar a documentação')
       })
 
     return () => {
@@ -94,24 +94,24 @@ export function ApiDocsPage() {
     <div className="api-docs-page min-h-screen">
       <header className="api-docs-header sticky top-0 z-20">
         <div className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-5 sm:px-8">
-          <Link to="/" className="doco-wordmark-link" aria-label="返回 Doco 首页">
+          <Link to="/" className="doco-wordmark-link" aria-label="Voltar à página inicial do Doco">
             <DocoWordmark />
           </Link>
           <span className="api-docs-header-divider" aria-hidden="true" />
-          <span className="text-sm text-[var(--text-secondary)]">开放 API v1</span>
-          <nav className="ml-auto flex items-center gap-2" aria-label="API 文档资源">
+          <span className="text-sm text-[var(--text-secondary)]">API aberta v1</span>
+          <nav className="ml-auto flex items-center gap-2" aria-label="Recursos da documentação da API">
             <button
               type="button"
               onClick={copyMarkdownUrl}
               className="api-docs-secondary-button hidden sm:inline-flex"
-              title="复制 Markdown 原文地址"
+              title="Copiar endereço do Markdown original"
             >
               <Copy size={15} />
-              {copied ? '已复制' : '复制原文地址'}
+              {copied ? 'Copiado' : 'Copiar endereço do original'}
             </button>
             <a href={MARKDOWN_URL} className="api-docs-primary-button" type="text/markdown">
               <FileText size={15} />
-              Markdown 原文
+              Markdown original
             </a>
           </nav>
         </div>
@@ -119,9 +119,9 @@ export function ApiDocsPage() {
 
       <main className="api-docs-layout mx-auto max-w-7xl px-5 py-8 sm:px-8 sm:py-10">
         {markdown && (
-          <aside className="api-docs-toc" aria-label="文档目录">
+          <aside className="api-docs-toc" aria-label="Índice da documentação">
             <div className="api-docs-toc-inner">
-              <p className="api-docs-toc-title">本页目录</p>
+              <p className="api-docs-toc-title">Nesta página</p>
               <nav>
                 {toc.map((item) => (
                   <a
@@ -139,10 +139,10 @@ export function ApiDocsPage() {
         )}
 
         <div className="min-w-0">
-          <section className="api-docs-resources" aria-label="开发者资源">
+          <section className="api-docs-resources" aria-label="Recursos para desenvolvedores">
             <div>
-              <p className="api-docs-resources-title">开发者资源</p>
-              <p>供 Agent 与接口工具直接读取的机器契约。</p>
+              <p className="api-docs-resources-title">Recursos para desenvolvedores</p>
+              <p>Contrato de máquina para leitura direta por agentes e ferramentas de API.</p>
             </div>
             <div className="api-docs-resources-actions">
               <a
@@ -150,21 +150,21 @@ export function ApiDocsPage() {
                 target="_blank"
                 rel="noreferrer"
                 className="api-docs-secondary-button"
-                title="在新标签页打开供 Agent 和工具读取的 OpenAPI JSON"
+                title="Abrir em nova aba o OpenAPI JSON para agentes e ferramentas"
               >
                 <Braces size={16} /> OpenAPI 3.1 JSON <ExternalLink size={13} />
               </a>
               <Link to="/" className="api-docs-text-link">
-                <ArrowLeft size={15} /> 返回 Doco
+                <ArrowLeft size={15} /> Voltar ao Doco
               </Link>
             </div>
           </section>
 
           {error ? (
             <div role="alert" className="api-docs-state api-docs-error">
-              <h2>无法载入 API 文档</h2>
+              <h2>Não foi possível carregar a documentação da API</h2>
               <p>{error}</p>
-              <a href={MARKDOWN_URL}>直接打开 Markdown 原文</a>
+              <a href={MARKDOWN_URL}>Abrir o Markdown original</a>
             </div>
           ) : markdown ? (
             <article
@@ -173,7 +173,7 @@ export function ApiDocsPage() {
               dangerouslySetInnerHTML={{ __html: rendered }}
             />
           ) : (
-            <div className="api-docs-state" role="status">正在载入 API 文档…</div>
+            <div className="api-docs-state" role="status">Carregando a documentação da API…</div>
           )}
         </div>
       </main>
