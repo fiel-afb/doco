@@ -45,25 +45,25 @@ const CELL_FORMAT_GROUPS: Array<{
     options: Array<{ value: CellFormat; label: string }>
 }> = [
     {
-        label: '通用',
+        label: 'Geral',
         options: [
-            { value: 'general', label: '自动识别' },
-            { value: 'text', label: '纯文本' },
+            { value: 'general', label: 'Automático' },
+            { value: 'text', label: 'Texto puro' },
         ],
     },
     {
-        label: '数字',
+        label: 'Número',
         options: [
-            { value: 'number', label: '数字' },
-            { value: 'percent', label: '百分比' },
-            { value: 'currency', label: '货币（人民币）' },
+            { value: 'number', label: 'Número' },
+            { value: 'percent', label: 'Porcentagem' },
+            { value: 'currency', label: 'Moeda (yuan)' },
         ],
     },
     {
-        label: '日期与逻辑',
+        label: 'Data e lógica',
         options: [
-            { value: 'date', label: '日期' },
-            { value: 'boolean', label: '布尔值' },
+            { value: 'date', label: 'Data' },
+            { value: 'boolean', label: 'Booleano' },
         ],
     },
 ]
@@ -269,13 +269,13 @@ export const SpreadsheetEditor = ({
         try {
             const text = await navigator.clipboard.readText()
             if (!text) {
-                announceAction('剪贴板中没有可粘贴的文本')
+                announceAction('Não há texto na área de transferência para colar')
                 return
             }
             pasteText(text)
-            announceAction('已粘贴剪贴板内容')
+            announceAction('Conteúdo da área de transferência colado')
         } catch {
-            announceAction('浏览器未允许读取剪贴板，请使用 Ctrl/⌘ + V')
+            announceAction('O navegador não permitiu ler a área de transferência; use Ctrl/⌘ + V')
         }
     }
 
@@ -372,7 +372,7 @@ export const SpreadsheetEditor = ({
             ...current,
             merges: isMerged ? current.merges.filter(item => item !== range) : [...current.merges, range],
         }))
-        announceAction(isMerged ? '已取消合并单元格' : `已合并 ${keys.length} 个单元格`)
+        announceAction(isMerged ? 'Células desmescladas' : `Mescladas ${keys.length} células`)
     }
 
     const mergeMap = useMemo(() => {
@@ -404,7 +404,7 @@ export const SpreadsheetEditor = ({
         const size = axis === 'row' ? data.rows : data.cols
         const limit = axis === 'row' ? (mode === 'insert' ? MAX_ROWS : MIN_ROWS) : (mode === 'insert' ? MAX_COLS : MIN_COLS)
         if ((mode === 'insert' && size >= limit) || (mode === 'delete' && size <= limit)) {
-            announceAction(mode === 'insert' ? `已达到最大${axis === 'row' ? '行' : '列'}数` : `至少保留 ${limit} ${axis === 'row' ? '行' : '列'}`)
+            announceAction(mode === 'insert' ? `Limite máximo de ${axis === 'row' ? 'linhas' : 'colunas'} atingido` : `Mínimo de ${limit} ${axis === 'row' ? 'linha(s)' : 'coluna(s)'}`)
             return
         }
         patch(current => {
@@ -425,7 +425,7 @@ export const SpreadsheetEditor = ({
         selectCell(cellKey(Math.max(0, nextRow), Math.max(0, nextCol)))
         setMenuOpen(false)
         setContextMenu(null)
-        announceAction(`${mode === 'insert' ? '已插入' : '已删除'}第 ${start + 1} ${axis === 'row' ? '行' : '列'}`)
+        announceAction(`${mode === 'insert' ? 'Inserida' : 'Excluída'} ${axis === 'row' ? 'linha' : 'coluna'} ${start + 1}`)
     }
 
     const openContextMenu = (
@@ -463,7 +463,7 @@ export const SpreadsheetEditor = ({
         ).filter(rowHasContent)
         const headerRow = selectedWholeColumn && candidateRows.length > 1 ? candidateRows.shift() : undefined
         if (candidateRows.length < 2) {
-            announceAction(`当前区域没有足够数据可按 ${columnName(col)} 列排序`)
+            announceAction(`Dados insuficientes para ordenar pela coluna ${columnName(col)}`)
             return
         }
         const sortedRows = [...candidateRows].sort((a, b) => {
@@ -471,7 +471,7 @@ export const SpreadsheetEditor = ({
             const right = calculated.get(cellKey(b, col))
             const comparison = typeof left === 'number' && typeof right === 'number'
                 ? left - right
-                : String(left).localeCompare(String(right), 'zh-CN', { numeric: true })
+                : String(left).localeCompare(String(right), 'pt-BR', { numeric: true })
             return descending ? -comparison : comparison
         })
         patch(current => {
@@ -496,7 +496,7 @@ export const SpreadsheetEditor = ({
             })
             return { ...current, cells, styles, merges: [] }
         })
-        announceAction(`已按 ${columnName(col)} 列${descending ? '降序' : '升序'}排列 ${candidateRows.length} 行${headerRow !== undefined ? '，首行保留为表头' : ''}`)
+        announceAction(`Coluna ${columnName(col)} em ordem ${descending ? 'decrescente' : 'crescente'}: ${candidateRows.length}${headerRow !== undefined ? ' (1ª linha mantida como cabeçalho)' : ''}`)
     }
 
     const hiddenRows = useMemo(() => {
@@ -549,7 +549,7 @@ export const SpreadsheetEditor = ({
         const blob = new Blob([`\uFEFF${toCsv(data, calculated.values)}`], { type: 'text/csv;charset=utf-8' })
         const link = document.createElement('a')
         link.href = URL.createObjectURL(blob)
-        link.download = '电子表格.csv'
+        link.download = 'planilha.csv'
         link.click()
         URL.revokeObjectURL(link.href)
     }
@@ -588,46 +588,46 @@ export const SpreadsheetEditor = ({
                         {standalone ? (
                             <input
                                 className="spreadsheet-document-title"
-                                aria-label="电子表格标题"
+                                aria-label="Título da planilha"
                                 value={title}
                                 onChange={(event) => onTitleChange?.(event.target.value)}
-                                placeholder="无标题电子表格"
+                                placeholder="Planilha sem título"
                             />
-                        ) : '电子表格'}
+                        ) : 'Planilha'}
                         {standalone && (
                             <span className="standalone-spreadsheet-save" role="status">
-                                {saveStatus === 'saving' && '正在保存…'}
-                                {saveStatus === 'saved' && '已保存'}
-                                {saveStatus === 'error' && '保存失败'}
+                                {saveStatus === 'saving' && 'Salvando…'}
+                                {saveStatus === 'saved' && 'Salvo'}
+                                {saveStatus === 'error' && 'Falha ao salvar'}
                             </span>
                         )}
                     </div>
                     <div className="spreadsheet-title-actions document-title-actions">
-                        <button type="button" title={spreadsheetActionTooltip('撤销', 'undo')} disabled={!onUndo} onClick={onUndo}><Undo2 size={16} /></button>
-                        <button type="button" title={spreadsheetActionTooltip('重做', 'redo')} disabled={!onRedo} onClick={onRedo}><Redo2 size={16} /></button>
-                        <button type="button" title="导入 CSV" onClick={() => fileRef.current?.click()}><Upload size={16} /></button>
-                        <button type="button" title="导出 CSV" onClick={exportCsv}><Download size={16} /></button>
-                        {onDelete && <button type="button" className="danger" title="删除电子表格" onClick={onDelete}><Trash2 size={16} /></button>}
+                        <button type="button" title={spreadsheetActionTooltip('Desfazer', 'undo')} disabled={!onUndo} onClick={onUndo}><Undo2 size={16} /></button>
+                        <button type="button" title={spreadsheetActionTooltip('Refazer', 'redo')} disabled={!onRedo} onClick={onRedo}><Redo2 size={16} /></button>
+                        <button type="button" title="Importar CSV" onClick={() => fileRef.current?.click()}><Upload size={16} /></button>
+                        <button type="button" title="Exportar CSV" onClick={exportCsv}><Download size={16} /></button>
+                        {onDelete && <button type="button" className="danger" title="Excluir planilha" onClick={onDelete}><Trash2 size={16} /></button>}
                         <input ref={fileRef} type="file" accept=".csv,.tsv,text/csv,text/tab-separated-values" hidden onChange={event => void importFile(event.target.files?.[0])} />
                     </div>
                 </div>
 
                 <div className="spreadsheet-toolbar">
-                    <button type="button" className={activeStyle.bold ? 'active' : ''} title={spreadsheetActionTooltip('粗体', 'bold')} onClick={() => setSelectedStyle({ bold: !activeStyle.bold })}><Bold size={15} /></button>
-                    <button type="button" className={activeStyle.italic ? 'active' : ''} title={spreadsheetActionTooltip('斜体', 'italic')} onClick={() => setSelectedStyle({ italic: !activeStyle.italic })}><Italic size={15} /></button>
-                    <button type="button" className={activeStyle.underline ? 'active' : ''} title={spreadsheetActionTooltip('下划线', 'underline')} onClick={() => setSelectedStyle({ underline: !activeStyle.underline })}><Underline size={15} /></button>
+                    <button type="button" className={activeStyle.bold ? 'active' : ''} title={spreadsheetActionTooltip('Negrito', 'bold')} onClick={() => setSelectedStyle({ bold: !activeStyle.bold })}><Bold size={15} /></button>
+                    <button type="button" className={activeStyle.italic ? 'active' : ''} title={spreadsheetActionTooltip('Itálico', 'italic')} onClick={() => setSelectedStyle({ italic: !activeStyle.italic })}><Italic size={15} /></button>
+                    <button type="button" className={activeStyle.underline ? 'active' : ''} title={spreadsheetActionTooltip('Sublinhado', 'underline')} onClick={() => setSelectedStyle({ underline: !activeStyle.underline })}><Underline size={15} /></button>
                     <span className="spreadsheet-divider" />
-                    <button type="button" className={activeAlignment === 'left' ? 'active' : ''} title={spreadsheetActionTooltip('左对齐', 'alignLeft')} onClick={() => setSelectedStyle({ align: 'left' })}><AlignLeft size={15} /></button>
-                    <button type="button" className={activeAlignment === 'center' ? 'active' : ''} title={spreadsheetActionTooltip('居中', 'alignCenter')} onClick={() => setSelectedStyle({ align: 'center' })}><AlignCenter size={15} /></button>
-                    <button type="button" className={activeAlignment === 'right' ? 'active' : ''} title={spreadsheetActionTooltip('右对齐', 'alignRight')} onClick={() => setSelectedStyle({ align: 'right' })}><AlignRight size={15} /></button>
+                    <button type="button" className={activeAlignment === 'left' ? 'active' : ''} title={spreadsheetActionTooltip('Alinhar à esquerda', 'alignLeft')} onClick={() => setSelectedStyle({ align: 'left' })}><AlignLeft size={15} /></button>
+                    <button type="button" className={activeAlignment === 'center' ? 'active' : ''} title={spreadsheetActionTooltip('Centralizar', 'alignCenter')} onClick={() => setSelectedStyle({ align: 'center' })}><AlignCenter size={15} /></button>
+                    <button type="button" className={activeAlignment === 'right' ? 'active' : ''} title={spreadsheetActionTooltip('Alinhar à direita', 'alignRight')} onClick={() => setSelectedStyle({ align: 'right' })}><AlignRight size={15} /></button>
                     <span className="spreadsheet-divider" />
-                    <label title="文字颜色" className="spreadsheet-color-control">
+                    <label title="Cor do texto" className="spreadsheet-color-control">
                         A<input type="color" value={activeStyle.color || '#141413'} onChange={event => setSelectedStyle({ color: event.target.value })} />
                     </label>
-                    <label title="填充颜色" className="spreadsheet-color-control fill">
+                    <label title="Cor de preenchimento" className="spreadsheet-color-control fill">
                         <span /> <input type="color" value={activeStyle.background || '#faf9f5'} onChange={event => setSelectedStyle({ background: event.target.value })} />
                     </label>
-                    <select aria-label="单元格类型" value={activeStyle.format || 'general'} onChange={event => setSelectedStyle({ format: event.target.value as CellFormat })}>
+                    <select aria-label="Tipo de célula" value={activeStyle.format || 'general'} onChange={event => setSelectedStyle({ format: event.target.value as CellFormat })}>
                         {CELL_FORMAT_GROUPS.map(group => (
                             <optgroup key={group.label} label={group.label}>
                                 {group.options.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}
@@ -635,12 +635,12 @@ export const SpreadsheetEditor = ({
                         ))}
                     </select>
                     {isNumericCell && (
-                        <div className="spreadsheet-decimal-controls" aria-label="小数位数">
+                        <div className="spreadsheet-decimal-controls" aria-label="Casas decimais">
                             <button
                                 type="button"
                                 className="spreadsheet-tool-button"
-                                aria-label="减少小数位数"
-                                data-tooltip="减少小数位数"
+                                aria-label="Diminuir casas decimais"
+                                data-tooltip="Diminuir casas decimais"
                                 disabled={activeDecimalPlaces <= 0}
                                 onClick={() => setSelectedStyle({ decimalPlaces: Math.max(0, activeDecimalPlaces - 1) })}
                             >
@@ -649,8 +649,8 @@ export const SpreadsheetEditor = ({
                             <button
                                 type="button"
                                 className="spreadsheet-tool-button"
-                                aria-label="增加小数位数"
-                                data-tooltip="增加小数位数"
+                                aria-label="Aumentar casas decimais"
+                                data-tooltip="Aumentar casas decimais"
                                 disabled={activeDecimalPlaces >= 8}
                                 onClick={() => setSelectedStyle({ decimalPlaces: Math.min(8, activeDecimalPlaces + 1) })}
                             >
@@ -662,66 +662,66 @@ export const SpreadsheetEditor = ({
                     <button
                         type="button"
                         className={`spreadsheet-tool-button ${data.merges.some(range => range.startsWith(`${cellKey(bounds.top, bounds.left)}:`)) ? 'active' : ''}`}
-                        aria-label="合并或取消合并单元格"
-                        data-tooltip={keys.length < 2 ? '请先拖选多个单元格' : '合并 / 取消合并单元格'}
+                        aria-label="Mesclar ou desmesclar células"
+                        data-tooltip={keys.length < 2 ? 'Selecione várias células arrastando' : 'Mesclar / desmesclar células'}
                         disabled={keys.length < 2}
                         onClick={mergeSelection}
                     ><Merge size={15} /></button>
                     <button
                         type="button"
                         className="spreadsheet-tool-button"
-                        aria-label={`按 ${columnName(bounds.left)} 列升序排序`}
-                        data-tooltip={`按 ${columnName(bounds.left)} 列升序排序`}
+                        aria-label={`Ordenar coluna ${columnName(bounds.left)} em ordem crescente`}
+                        data-tooltip={`Ordenar coluna ${columnName(bounds.left)} em ordem crescente`}
                         onClick={() => sortRows(false)}
                     ><SortAsc size={15} /></button>
                     <button
                         type="button"
                         className="spreadsheet-tool-button"
-                        aria-label={`按 ${columnName(bounds.left)} 列降序排序`}
-                        data-tooltip={`按 ${columnName(bounds.left)} 列降序排序`}
+                        aria-label={`Ordenar coluna ${columnName(bounds.left)} em ordem decrescente`}
+                        data-tooltip={`Ordenar coluna ${columnName(bounds.left)} em ordem decrescente`}
                         onClick={() => sortRows(true)}
                     ><SortDesc size={15} /></button>
-                    <button type="button" className={showFilters ? 'active' : ''} title="筛选" onClick={() => setShowFilters(value => !value)}><Filter size={15} /></button>
+                    <button type="button" className={showFilters ? 'active' : ''} title="Filtrar" onClick={() => setShowFilters(value => !value)}><Filter size={15} /></button>
                     <div className="spreadsheet-more">
-                        <button type="button" onClick={() => setMenuOpen(value => !value)}>行列 <ChevronDown size={13} /></button>
+                        <button type="button" onClick={() => setMenuOpen(value => !value)}>Linhas e colunas <ChevronDown size={13} /></button>
                         {menuOpen && (
                             <div className="spreadsheet-menu">
-                                <button type="button" onClick={() => changeDimension('row', 'insert')}><Plus size={14} />在上方插入行</button>
-                                <button type="button" onClick={() => changeDimension('col', 'insert')}><Plus size={14} />在左侧插入列</button>
-                                <button type="button" onClick={() => changeDimension('row', 'delete')}><UnfoldVertical size={14} />删除当前行</button>
-                                <button type="button" onClick={() => changeDimension('col', 'delete')}><UnfoldHorizontal size={14} />删除当前列</button>
+                                <button type="button" onClick={() => changeDimension('row', 'insert')}><Plus size={14} />Inserir linha acima</button>
+                                <button type="button" onClick={() => changeDimension('col', 'insert')}><Plus size={14} />Inserir coluna à esquerda</button>
+                                <button type="button" onClick={() => changeDimension('row', 'delete')}><UnfoldVertical size={14} />Excluir linha atual</button>
+                                <button type="button" onClick={() => changeDimension('col', 'delete')}><UnfoldHorizontal size={14} />Excluir coluna atual</button>
                                 <button type="button" onClick={() => {
                                     patch(current => ({ ...current, rows: Math.min(MAX_ROWS, current.rows + 10) }))
                                     setMenuOpen(false)
-                                    announceAction(`已追加 ${Math.min(10, MAX_ROWS - data.rows)} 行`)
-                                }}><Rows3 size={14} />追加 10 行</button>
+                                    announceAction(`Adicionadas ${Math.min(10, MAX_ROWS - data.rows)}`)
+                                }}><Rows3 size={14} />Adicionar 10 linhas</button>
                                 <button type="button" onClick={() => {
                                     const next = data.frozenRows === bounds.top + 1 ? 0 : bounds.top + 1
                                     patch(current => ({ ...current, frozenRows: next }))
                                     setMenuOpen(false)
-                                    announceAction(next ? `已冻结前 ${next} 行` : '已取消冻结行')
-                                }}>{data.frozenRows === bounds.top + 1 ? '取消冻结行' : `冻结到第 ${bounds.top + 1} 行`}</button>
+                                    announceAction(next ? `Congeladas as primeiras ${next}` : 'Linhas descongeladas')
+                                }}>{data.frozenRows === bounds.top + 1 ? 'Descongelar linhas' : `Congelar até a linha ${bounds.top + 1}`}</button>
                                 <button type="button" onClick={() => {
                                     const next = data.frozenCols === bounds.left + 1 ? 0 : bounds.left + 1
                                     patch(current => ({ ...current, frozenCols: next }))
                                     setMenuOpen(false)
-                                    announceAction(next ? `已冻结前 ${next} 列` : '已取消冻结列')
-                                }}>{data.frozenCols === bounds.left + 1 ? '取消冻结列' : `冻结到第 ${bounds.left + 1} 列`}</button>
+                                    announceAction(next ? `Congeladas as primeiras ${next} colunas` : 'Colunas descongeladas')
+                                }}>{data.frozenCols === bounds.left + 1 ? 'Descongelar colunas' : `Congelar até a coluna ${bounds.left + 1}`}</button>
                             </div>
                         )}
                     </div>
                     <span className="spreadsheet-divider" />
-                    <button type="button" title={spreadsheetActionTooltip('复制', 'copy')} onClick={() => void copySelection()}><Copy size={15} /></button>
-                    <button type="button" title={spreadsheetActionTooltip('剪切', 'cut')} onClick={() => void copySelection(true)}><Scissors size={15} /></button>
+                    <button type="button" title={spreadsheetActionTooltip('Copiar', 'copy')} onClick={() => void copySelection()}><Copy size={15} /></button>
+                    <button type="button" title={spreadsheetActionTooltip('Recortar', 'cut')} onClick={() => void copySelection(true)}><Scissors size={15} /></button>
                 </div>
 
                 <div className="spreadsheet-formula">
                     <span className="spreadsheet-name-box">{activeKey}</span>
                     <span className="spreadsheet-fx">fx</span>
                     <input
-                        aria-label="公式栏"
+                        aria-label="Barra de fórmulas"
                         value={activeRaw}
-                        placeholder="输入内容或公式，例如 =SUM(A1:A10)"
+                        placeholder="Digite conteúdo ou fórmula, ex.: =SUM(A1:A10)"
                         onChange={event => commitCell(activeKey, event.target.value)}
                         onKeyDown={event => event.stopPropagation()}
                     />
@@ -732,7 +732,7 @@ export const SpreadsheetEditor = ({
                     className="spreadsheet-grid"
                     role="grid"
                     tabIndex={0}
-                    aria-label="电子表格"
+                    aria-label="Planilha"
                     onPaste={event => { event.preventDefault(); pasteText(event.clipboardData.getData('text/plain')) }}
                 >
                     <table>
@@ -762,9 +762,9 @@ export const SpreadsheetEditor = ({
                                     {Array.from({ length: data.cols }, (_, col) => (
                                         <th key={col}>
                                             <input
-                                                aria-label={`筛选 ${columnName(col)} 列`}
+                                                aria-label={`Filtrar coluna ${columnName(col)}`}
                                                 value={data.filters[String(col)] || ''}
-                                                placeholder="筛选"
+                                                placeholder="Filtrar"
                                                 onChange={event => patch(current => ({ ...current, filters: { ...current.filters, [String(col)]: event.target.value } }))}
                                             />
                                         </th>
@@ -842,9 +842,9 @@ export const SpreadsheetEditor = ({
                     </table>
                 </div>
                 <div className="spreadsheet-status">
-                    <span>{data.rows} 行 × {data.cols} 列</span>
-                    <span>已选择 {keys.length} 个单元格</span>
-                    {keys.length > 1 && <span>求和：{keys.reduce((sum, key) => {
+                    <span>{data.rows} linhas × {data.cols} colunas</span>
+                    <span>Selecionadas: {keys.length} células</span>
+                    {keys.length > 1 && <span>Soma: {keys.reduce((sum, key) => {
                         const value = calculated.get(key)
                         return sum + (typeof value === 'number' ? value : 0)
                     }, 0)}</span>}
@@ -855,27 +855,27 @@ export const SpreadsheetEditor = ({
                 <div
                     className="spreadsheet-context-menu"
                     role="menu"
-                    aria-label={`${contextMenu.kind === 'cell' ? '单元格' : contextMenu.kind === 'row' ? '行' : '列'}操作`}
+                    aria-label={`${contextMenu.kind === 'cell' ? 'Célula' : contextMenu.kind === 'row' ? 'Linha' : 'Coluna'} — ações`}
                     style={contextMenuStyle}
                     onPointerDown={event => event.stopPropagation()}
                     onContextMenu={event => event.preventDefault()}
                 >
                     <div className="spreadsheet-context-title">
-                        {contextMenu.kind === 'cell' && `${cellKey(contextMenu.row, contextMenu.col)} 单元格`}
-                        {contextMenu.kind === 'row' && `第 ${contextMenu.row + 1} 行`}
-                        {contextMenu.kind === 'col' && `${columnName(contextMenu.col)} 列`}
+                        {contextMenu.kind === 'cell' && `${cellKey(contextMenu.row, contextMenu.col)} (célula)`}
+                        {contextMenu.kind === 'row' && `Linha ${contextMenu.row + 1}`}
+                        {contextMenu.kind === 'col' && `Coluna ${columnName(contextMenu.col)}`}
                     </div>
                     <button type="button" role="menuitem" onClick={() => invokeContextAction(() => copySelection())}>
-                        <Copy size={15} />复制
+                        <Copy size={15} />Copiar
                         <kbd>{spreadsheetShortcutLabel('copy')}</kbd>
                     </button>
                     <button type="button" role="menuitem" onClick={() => invokeContextAction(() => copySelection(true))}>
-                        <Scissors size={15} />剪切
+                        <Scissors size={15} />Recortar
                         <kbd>{spreadsheetShortcutLabel('cut')}</kbd>
                     </button>
                     {contextMenu.kind === 'cell' && (
                         <button type="button" role="menuitem" onClick={() => invokeContextAction(pasteFromClipboard)}>
-                            <ClipboardPaste size={15} />粘贴
+                            <ClipboardPaste size={15} />Colar
                             <kbd>{spreadsheetShortcutLabel('paste')}</kbd>
                         </button>
                     )}
@@ -883,20 +883,20 @@ export const SpreadsheetEditor = ({
                     {(contextMenu.kind === 'cell' || contextMenu.kind === 'row') && (
                         <>
                             <button type="button" role="menuitem" onClick={() => invokeContextAction(() => changeDimension('row', 'insert', contextMenu.row))}>
-                                <ArrowUpToLine size={15} />在上方插入行
+                                <ArrowUpToLine size={15} />Inserir linha acima
                             </button>
                             <button type="button" role="menuitem" onClick={() => invokeContextAction(() => changeDimension('row', 'insert', contextMenu.row + 1))}>
-                                <ArrowDownToLine size={15} />在下方插入行
+                                <ArrowDownToLine size={15} />Inserir linha abaixo
                             </button>
                         </>
                     )}
                     {(contextMenu.kind === 'cell' || contextMenu.kind === 'col') && (
                         <>
                             <button type="button" role="menuitem" onClick={() => invokeContextAction(() => changeDimension('col', 'insert', contextMenu.col))}>
-                                <ArrowLeftToLine size={15} />在左侧插入列
+                                <ArrowLeftToLine size={15} />Inserir coluna à esquerda
                             </button>
                             <button type="button" role="menuitem" onClick={() => invokeContextAction(() => changeDimension('col', 'insert', contextMenu.col + 1))}>
-                                <ArrowRightToLine size={15} />在右侧插入列
+                                <ArrowRightToLine size={15} />Inserir coluna à direita
                             </button>
                         </>
                     )}
@@ -904,28 +904,28 @@ export const SpreadsheetEditor = ({
                         <>
                             <div className="spreadsheet-context-divider" />
                             <button type="button" role="menuitem" onClick={() => invokeContextAction(() => sortRows(false))}>
-                                <SortAsc size={15} />升序排列
+                                <SortAsc size={15} />Ordem crescente
                             </button>
                             <button type="button" role="menuitem" onClick={() => invokeContextAction(() => sortRows(true))}>
-                                <SortDesc size={15} />降序排列
+                                <SortDesc size={15} />Ordem decrescente
                             </button>
                         </>
                     )}
                     <div className="spreadsheet-context-divider" />
                     <button type="button" role="menuitem" onClick={() => invokeContextAction(() => {
                         clearSelected()
-                        announceAction('已清除所选单元格内容')
+                        announceAction('Conteúdo das células selecionadas apagado')
                     })}>
-                        <Eraser size={15} />清除内容
+                        <Eraser size={15} />Limpar conteúdo
                     </button>
                     {contextMenu.kind === 'row' && (
                         <button className="danger" type="button" role="menuitem" onClick={() => invokeContextAction(() => changeDimension('row', 'delete', contextMenu.row))}>
-                            <Trash2 size={15} />删除第 {contextMenu.row + 1} 行
+                            <Trash2 size={15} />Excluir linha {contextMenu.row + 1}
                         </button>
                     )}
                     {contextMenu.kind === 'col' && (
                         <button className="danger" type="button" role="menuitem" onClick={() => invokeContextAction(() => changeDimension('col', 'delete', contextMenu.col))}>
-                            <Trash2 size={15} />删除 {columnName(contextMenu.col)} 列
+                            <Trash2 size={15} />Excluir coluna {columnName(contextMenu.col)}
                         </button>
                     )}
                 </div>,

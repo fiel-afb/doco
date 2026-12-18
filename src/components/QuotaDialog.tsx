@@ -10,7 +10,7 @@ type QuotaUsage = {
   folder_depth_limit: number
 }
 
-const numberFormatter = new Intl.NumberFormat('zh-CN')
+const numberFormatter = new Intl.NumberFormat('pt-BR')
 
 const QuotaProgress = ({ label, used, limit, detail }: {
   label: string
@@ -46,14 +46,14 @@ export function QuotaDialog({ onClose }: { onClose: () => void }) {
       .then(async response => {
         if (!response.ok) {
           const body = await response.json().catch(() => ({})) as { error?: string }
-          if (response.status === 404) throw new Error('当前后端尚未提供配额接口，请重启或更新后端服务')
-          throw new Error(body.error || '配额信息加载失败')
+          if (response.status === 404) throw new Error('O backend atual ainda não oferece a interface de cotas; reinicie ou atualize o backend')
+          throw new Error(body.error || 'Falha ao carregar as cotas')
         }
         return response.json() as Promise<QuotaUsage>
       })
       .then(data => { if (!cancelled) setUsage(data) })
       .catch(error => {
-        if (!cancelled) setError(error instanceof Error ? error.message : '暂时无法加载配额信息，请稍后重试')
+        if (!cancelled) setError(error instanceof Error ? error.message : 'Não foi possível carregar as cotas agora, tente de novo mais tarde')
       })
     return () => { cancelled = true }
   }, [])
@@ -80,10 +80,10 @@ export function QuotaDialog({ onClose }: { onClose: () => void }) {
       >
         <div className="flex items-start justify-between gap-4">
           <div>
-            <h2 id="quota-dialog-title" className="text-lg font-medium">配额与用量</h2>
-            <p className="mt-1 text-sm text-[var(--text-tertiary)]">当前个人工作区的资源使用情况</p>
+            <h2 id="quota-dialog-title" className="text-lg font-medium">Cotas e uso</h2>
+            <p className="mt-1 text-sm text-[var(--text-tertiary)]">Uso de recursos do seu espaço pessoal</p>
           </div>
-          <button onClick={onClose} aria-label="关闭" className="rounded-lg p-1.5 text-[var(--text-tertiary)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)]">
+          <button onClick={onClose} aria-label="Fechar" className="rounded-lg p-1.5 text-[var(--text-tertiary)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)]">
             <X size={18} />
           </button>
         </div>
@@ -91,31 +91,31 @@ export function QuotaDialog({ onClose }: { onClose: () => void }) {
         {error ? (
           <div className="mt-5 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>
         ) : !usage ? (
-          <div className="mt-5 space-y-3" aria-label="正在加载配额信息">
+          <div className="mt-5 space-y-3" aria-label="Carregando cotas">
             <div className="h-24 animate-pulse rounded-xl bg-[var(--surface-hover)]" />
             <div className="h-24 animate-pulse rounded-xl bg-[var(--surface-hover)]" />
           </div>
         ) : (
           <div className="mt-5 space-y-3">
-            <QuotaProgress label="知识库" used={usage.knowledge_bases.used} limit={usage.knowledge_bases.limit} />
+            <QuotaProgress label="Base de conhecimento" used={usage.knowledge_bases.used} limit={usage.knowledge_bases.limit} />
             <QuotaProgress
-              label="文档与文件夹"
+              label="Documentos e pastas"
               used={usage.documents_and_folders.used}
               limit={usage.documents_and_folders.limit}
-              detail={`文档 ${numberFormatter.format(usage.documents_and_folders.documents)} 个 · 文件夹 ${numberFormatter.format(usage.documents_and_folders.folders)} 个`}
+              detail={`Documentos: ${numberFormatter.format(usage.documents_and_folders.documents)} · Pastas: ${numberFormatter.format(usage.documents_and_folders.folders)}`}
             />
             <div className="grid grid-cols-2 gap-3 pt-1">
               <div className="rounded-xl bg-[var(--surface-elevated)] px-4 py-3 shadow-[0_0_0_1px_var(--border-subtle)]">
-                <p className="text-xs text-[var(--text-tertiary)]">单篇文档上限</p>
-                <p className="mt-1 text-sm font-medium tabular-nums">{numberFormatter.format(usage.per_document.character_limit)} 字</p>
+                <p className="text-xs text-[var(--text-tertiary)]">Limite por documento</p>
+                <p className="mt-1 text-sm font-medium tabular-nums">{numberFormatter.format(usage.per_document.character_limit)} caracteres</p>
               </div>
               <div className="rounded-xl bg-[var(--surface-elevated)] px-4 py-3 shadow-[0_0_0_1px_var(--border-subtle)]">
-                <p className="text-xs text-[var(--text-tertiary)]">文件夹嵌套上限</p>
-                <p className="mt-1 text-sm font-medium tabular-nums">{numberFormatter.format(usage.folder_depth_limit)} 层</p>
+                <p className="text-xs text-[var(--text-tertiary)]">Limite de níveis de pastas</p>
+                <p className="mt-1 text-sm font-medium tabular-nums">{numberFormatter.format(usage.folder_depth_limit)} níveis</p>
               </div>
             </div>
             <p className="px-1 text-xs leading-5 text-[var(--text-tertiary)]">
-              每篇文档的协同数据快照上限为 {numberFormatter.format(usage.per_document.ydoc_snapshot_byte_limit / 1024 / 1024)} MiB。
+              Limite do snapshot de colaboração por documento: {numberFormatter.format(usage.per_document.ydoc_snapshot_byte_limit / 1024 / 1024)} MiB.
             </p>
           </div>
         )}

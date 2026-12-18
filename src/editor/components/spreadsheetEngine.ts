@@ -119,7 +119,7 @@ const tokenize = (expression: string) => {
         const types: Record<string, Token['type']> = { ',': 'comma', ':': 'colon', '(': 'lparen', ')': 'rparen' }
         if (types[char]) tokens.push({ type: types[char], value: char })
         else if ('+-*/^&=><'.includes(char)) tokens.push({ type: 'operator', value: char })
-        else throw new Error(`无法识别 ${char}`)
+        else throw new Error(`Não reconhecido: ${char}`)
         index += 1
     }
     return tokens
@@ -130,7 +130,7 @@ const asNumber = (value: CellValue): number => {
     if (typeof value === 'boolean') return value ? 1 : 0
     if (value.trim() === '') return 0
     const number = Number(value)
-    if (!Number.isFinite(number)) throw new Error('不是数字')
+    if (!Number.isFinite(number)) throw new Error('Não é um número')
     return number
 }
 
@@ -152,7 +152,7 @@ export const evaluateSpreadsheet = (data: SpreadsheetData) => {
             try {
                 value = parseFormula(raw.slice(1), evaluateCell)
             } catch (error) {
-                value = error instanceof Error && error.message === '除数为零' ? '#DIV/0!' : '#ERROR!'
+                value = error instanceof Error && error.message === 'Divisão por zero' ? '#DIV/0!' : '#ERROR!'
             }
         } else if (data.styles[key]?.format !== 'text' && raw !== '' && Number.isFinite(Number(raw))) {
             value = Number(raw)
@@ -180,15 +180,15 @@ const parseFormula = (expression: string, getCell: (key: string) => CellValue): 
 
     const primary = (): CellValue | CellValue[] => {
         const token = take()
-        if (!token) throw new Error('表达式不完整')
+        if (!token) throw new Error('Expressão incompleta')
         if (token.type === 'number') return Number(token.value)
         if (token.type === 'string') return token.value
         if (token.type === 'lparen') {
             const value = comparison()
-            if (!match('rparen')) throw new Error('缺少右括号')
+            if (!match('rparen')) throw new Error('Falta fechar parêntese')
             return value
         }
-        if (token.type !== 'word') throw new Error('无效表达式')
+        if (token.type !== 'word') throw new Error('Expressão inválida')
         if (token.value === 'TRUE') return true
         if (token.value === 'FALSE') return false
         if (match('lparen')) {
@@ -197,19 +197,19 @@ const parseFormula = (expression: string, getCell: (key: string) => CellValue): 
                 do {
                     args.push(comparison())
                 } while (match('comma'))
-                if (!match('rparen')) throw new Error('缺少右括号')
+                if (!match('rparen')) throw new Error('Falta fechar parêntese')
             }
             return callFunction(token.value, args)
         }
         if (/^[A-Z]+\d+$/.test(token.value)) {
             if (match('colon')) {
                 const end = take()
-                if (!end || end.type !== 'word' || !/^[A-Z]+\d+$/.test(end.value)) throw new Error('范围无效')
+                if (!end || end.type !== 'word' || !/^[A-Z]+\d+$/.test(end.value)) throw new Error('Intervalo inválido')
                 return rangeKeys(token.value, end.value).map(getCell)
             }
             return getCell(token.value)
         }
-        throw new Error('未知名称')
+        throw new Error('Nome desconhecido')
     }
 
     const unary = (): CellValue | CellValue[] => {
@@ -229,7 +229,7 @@ const parseFormula = (expression: string, getCell: (key: string) => CellValue): 
         while (peek()?.type === 'operator' && ['*', '/'].includes(peek().value)) {
             const operator = take().value
             const right = asNumber(power())
-            if (operator === '/' && right === 0) throw new Error('除数为零')
+            if (operator === '/' && right === 0) throw new Error('Divisão por zero')
             left = operator === '*' ? asNumber(left) * right : asNumber(left) / right
         }
         return left
@@ -276,11 +276,11 @@ const parseFormula = (expression: string, getCell: (key: string) => CellValue): 
         if (name === 'ROUND') return Number(asNumber(args[0] as CellValue).toFixed(asNumber(args[1] as CellValue || 0)))
         if (name === 'ABS') return Math.abs(asNumber(args[0] as CellValue))
         if (name === 'CONCAT') return values.join('')
-        throw new Error('未知函数')
+        throw new Error('Função desconhecida')
     }
 
     const value = comparison()
-    if (position !== tokens.length || Array.isArray(value)) throw new Error('表达式无效')
+    if (position !== tokens.length || Array.isArray(value)) throw new Error('Expressão inválida')
     return value
 }
 
@@ -288,8 +288,8 @@ export const formatCellValue = (value: CellValue, style?: CellStyle) => {
     if (style?.format === 'boolean') {
         if (typeof value === 'boolean') return value ? 'TRUE' : 'FALSE'
         const normalized = String(value).trim().toLowerCase()
-        if (['true', '是', '1'].includes(normalized)) return 'TRUE'
-        if (['false', '否', '0'].includes(normalized)) return 'FALSE'
+        if (['true', 'sim', '1'].includes(normalized)) return 'TRUE'
+        if (['false', 'não', '0'].includes(normalized)) return 'FALSE'
     }
     if (typeof value !== 'number') return String(value)
     const decimalPlaces = Number.isInteger(style?.decimalPlaces)
@@ -299,13 +299,13 @@ export const formatCellValue = (value: CellValue, style?: CellStyle) => {
         ? {}
         : { minimumFractionDigits: decimalPlaces, maximumFractionDigits: decimalPlaces }
     if (style?.format === 'percent') {
-        return `${(value * 100).toLocaleString('zh-CN', {
+        return `${(value * 100).toLocaleString('pt-BR', {
             maximumFractionDigits: decimalPlaces ?? 2,
             ...(decimalPlaces === undefined ? {} : { minimumFractionDigits: decimalPlaces }),
         })}%`
     }
     if (style?.format === 'currency') {
-        return value.toLocaleString('zh-CN', {
+        return value.toLocaleString('pt-BR', {
             style: 'currency',
             currency: 'CNY',
             ...decimalOptions,
@@ -313,13 +313,13 @@ export const formatCellValue = (value: CellValue, style?: CellStyle) => {
     }
     if (style?.format === 'date') {
         const date = new Date(Math.round((value - 25569) * 86400 * 1000))
-        return Number.isNaN(date.getTime()) ? String(value) : date.toLocaleDateString('zh-CN')
+        return Number.isNaN(date.getTime()) ? String(value) : date.toLocaleDateString('pt-BR')
     }
-    if (style?.format === 'number') return value.toLocaleString('zh-CN', {
+    if (style?.format === 'number') return value.toLocaleString('pt-BR', {
         maximumFractionDigits: decimalPlaces ?? 8,
         ...(decimalPlaces === undefined ? {} : { minimumFractionDigits: decimalPlaces }),
     })
-    if (decimalPlaces !== undefined) return value.toLocaleString('zh-CN', decimalOptions)
+    if (decimalPlaces !== undefined) return value.toLocaleString('pt-BR', decimalOptions)
     return String(value)
 }
 

@@ -29,7 +29,7 @@ export const PlantUMLComponent = (props: NodeViewProps) => {
 
         setLoading(true)
         try {
-            if (!renderer) throw new Error('未配置 PlantUML 渲染器')
+            if (!renderer) throw new Error('Renderizador PlantUML não configurado')
             const svg = await renderer(source, controller.signal)
             if (svg.includes('<svg')) {
                 // 放大 SVG 2 倍
@@ -55,11 +55,11 @@ export const PlantUMLComponent = (props: NodeViewProps) => {
                 }
                 setError(null)
             } else {
-                setError('PlantUML 语法错误')
+                setError('Erro de sintaxe PlantUML')
             }
         } catch (error: unknown) {
             if (!(error instanceof DOMException && error.name === 'AbortError')) {
-                setError(error instanceof Error ? error.message : '渲染失败')
+                setError(error instanceof Error ? error.message : 'Falha na renderização')
             }
         } finally {
             setLoading(false)
@@ -117,11 +117,11 @@ export const PlantUMLComponent = (props: NodeViewProps) => {
                             onBlur={handleBlur}
                             autoFocus
                             spellCheck={false}
-                            placeholder="输入 PlantUML 代码..."
+                            placeholder="Digite o código PlantUML..."
                         />
                         <div className="p-4 bg-white overflow-auto" style={{ maxHeight: 'none' }}>
                             {loading ? (
-                                <div className="text-gray-400 text-sm">渲染中...</div>
+                                <div className="text-gray-400 text-sm">Renderizando...</div>
                             ) : error ? (
                                 <div className="text-red-500 text-sm whitespace-pre-wrap">{error}</div>
                             ) : (
@@ -135,27 +135,27 @@ export const PlantUMLComponent = (props: NodeViewProps) => {
                         onDoubleClick={() => setIsEditing(true)}
                     >
                         {loading ? (
-                            <div className="text-gray-400 text-sm">渲染中...</div>
+                            <div className="text-gray-400 text-sm">Renderizando...</div>
                         ) : error ? (
-                            <div className="text-red-400 text-sm">解析异常: 双击以编辑修复。</div>
+                            <div className="text-red-400 text-sm">Erro de análise: clique duas vezes para editar e corrigir.</div>
                         ) : svgUrl ? (
                             <div className="plantuml-block__diagram" dangerouslySetInnerHTML={{ __html: svgUrl }} />
                         ) : (
-                            <div className="text-gray-400 text-sm italic">双击编辑图表</div>
+                            <div className="text-gray-400 text-sm italic">Clique duas vezes para editar o diagrama</div>
                         )}
 
                         <div className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity flex gap-2">
                             <button
                                 onClick={() => setIsEditing(true)}
                                 className="bg-white border border-gray-200 shadow-sm p-2 rounded-md text-gray-600 hover:text-blue-600"
-                                title="编辑代码"
+                                title="Editar código"
                             >
                                 <Edit3 size={16} />
                             </button>
                             <button
                                 onClick={openFullscreen}
                                 className="bg-white border border-gray-200 shadow-sm p-2 rounded-md text-gray-600 hover:text-blue-600"
-                                title="全屏查看"
+                                title="Ver em tela cheia"
                             >
                                 <Maximize2 size={16} />
                             </button>
@@ -184,7 +184,7 @@ export const PlantUMLComponent = (props: NodeViewProps) => {
                         }}
                     >
                         {loading ? (
-                            <div className="text-gray-400 text-sm bg-white p-4 rounded">渲染中...</div>
+                            <div className="text-gray-400 text-sm bg-white p-4 rounded">Renderizando...</div>
                         ) : error ? (
                             <div className="text-red-500 text-sm bg-white p-4 rounded">{error}</div>
                         ) : (

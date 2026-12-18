@@ -27,7 +27,7 @@ export function WeChatExportDialog({ open, title, getMarkdown, onClose }: WeChat
         renderWechatHtml(getMarkdown(), theme.css)
             .then(result => { if (!cancelled) setHtml(result) })
             .catch(err => {
-                console.error('HTML 生成失败', err)
+                console.error('Falha ao gerar o HTML', err)
                 if (!cancelled) setHtml('')
             })
         return () => { cancelled = true }
@@ -62,7 +62,7 @@ export function WeChatExportDialog({ open, title, getMarkdown, onClose }: WeChat
                 await navigator.clipboard.writeText(html)
                 setCopyState('copied')
             } catch (err) {
-                console.error('复制失败', err)
+                console.error('Falha ao copiar', err)
                 setCopyState('error')
             }
         }
@@ -90,14 +90,14 @@ export function WeChatExportDialog({ open, title, getMarkdown, onClose }: WeChat
                 {/* 标题栏 */}
                 <div className="flex items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--surface-header)] px-5 py-3.5">
                     <div>
-                        <div className="text-sm font-medium text-[var(--text-primary)]">导出 HTML</div>
-                        <div className="mt-0.5 text-xs text-[var(--text-muted)]">选择一套排版主题，预览后复制或下载</div>
+                        <div className="text-sm font-medium text-[var(--text-primary)]">Exportar HTML</div>
+                        <div className="mt-0.5 text-xs text-[var(--text-muted)]">Escolha um tema de formatação, visualize e depois copie ou baixe</div>
                     </div>
                     <button
                         type="button"
                         onClick={onClose}
                         className="flex h-9 w-9 items-center justify-center rounded-lg text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)]"
-                        aria-label="关闭"
+                        aria-label="Fechar"
                     >
                         <X size={16} />
                     </button>
@@ -105,7 +105,7 @@ export function WeChatExportDialog({ open, title, getMarkdown, onClose }: WeChat
 
                 {/* 主题选择 */}
                 <div className="flex flex-wrap items-center gap-2 border-b border-[var(--border-subtle)] bg-[var(--surface-header)] px-5 py-3">
-                    <span className="mr-1 text-xs font-medium tracking-wide text-[var(--text-secondary)]">排版主题</span>
+                    <span className="mr-1 text-xs font-medium tracking-wide text-[var(--text-secondary)]">Tema de formatação</span>
                     {WECHAT_THEMES.map(theme => (
                         <button
                             key={theme.id}
@@ -129,7 +129,7 @@ export function WeChatExportDialog({ open, title, getMarkdown, onClose }: WeChat
                             dangerouslySetInnerHTML={{ __html: html }}
                         />
                     ) : (
-                        <div className="py-20 text-center text-sm text-[var(--text-muted)]">生成失败，请重试</div>
+                        <div className="py-20 text-center text-sm text-[var(--text-muted)]">Falha ao gerar, tente de novo</div>
                     )}
                 </div>
 
@@ -143,7 +143,7 @@ export function WeChatExportDialog({ open, title, getMarkdown, onClose }: WeChat
                         className="flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-4 py-2.5 text-sm font-medium text-[var(--surface-header)] shadow-[0_0_0_1px_var(--accent)] transition-colors hover:bg-[var(--accent-strong)] disabled:cursor-not-allowed disabled:opacity-50"
                     >
                         {copyState === 'copied' ? <Check size={15} /> : <Copy size={15} />}
-                        {copyState === 'copied' ? '已复制 HTML' : '复制到剪贴板'}
+                        {copyState === 'copied' ? 'HTML copiado' : 'Copiar para a área de transferência'}
                     </button>
                     <button
                         type="button"
@@ -152,23 +152,23 @@ export function WeChatExportDialog({ open, title, getMarkdown, onClose }: WeChat
                         className="flex items-center gap-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--surface-elevated)] px-4 py-2.5 text-sm text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface-hover)] disabled:cursor-not-allowed disabled:opacity-50"
                     >
                         <Download size={15} />
-                        下载 HTML
+                        Baixar HTML
                     </button>
                     {copyState === 'error' && (
-                        <span className="text-xs leading-5 text-[var(--danger)]">复制失败，请用“下载 HTML”后在浏览器中手动复制</span>
+                        <span className="text-xs leading-5 text-[var(--danger)]">Falha ao copiar; use “Baixar HTML” e copie manualmente no navegador</span>
                     )}
                     </div>
                     {copyState !== 'error' && (
                         <p className="mt-3 flex items-start gap-1.5 text-xs leading-5 text-[var(--text-muted)]">
                             <Info size={14} className="mt-0.5 shrink-0" aria-hidden="true" />
-                            <span>复制后可粘贴到支持富文本的编辑器，样式会自动带入。</span>
+                            <span>Depois de copiar, cole em um editor com suporte a texto formatado; o estilo vai junto.</span>
                         </p>
                     )}
                 </div>
 
                 {/* 致谢 */}
                 <div className="flex flex-wrap items-center justify-center gap-x-1 border-t border-[var(--border-subtle)] bg-[var(--surface-app)] px-5 py-2 text-center text-[11px] leading-5 text-[var(--text-muted)]">
-                    <span>排版主题来自</span>
+                    <span>Temas de formatação de </span>
                     <a
                         href="https://github.com/zhylq/yuan-skills"
                         target="_blank"
@@ -177,7 +177,7 @@ export function WeChatExportDialog({ open, title, getMarkdown, onClose }: WeChat
                     >
                         zhy-markdown2wechat
                     </a>
-                    <span>，感谢作者 zhylq</span>
+                    <span>, agradecimentos ao autor zhylq</span>
                 </div>
             </div>
         </div>,

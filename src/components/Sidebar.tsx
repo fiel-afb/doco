@@ -148,12 +148,12 @@ const InputDialog = ({ title, placeholder, onConfirm, onClose }: {
                 <div className="flex justify-end gap-2 px-5 pb-4 pt-1">
                     <button onClick={onClose}
                         className="px-3 py-1.5 text-xs text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded-lg transition-colors">
-                        取消
+                        Cancelar
                     </button>
                     <button onClick={handleSubmit}
                         disabled={!value.trim()}
                         className="px-3 py-1.5 text-xs text-white bg-blue-500 hover:bg-blue-600 disabled:opacity-40 disabled:cursor-not-allowed rounded-lg transition-colors">
-                        确定
+                        OK
                     </button>
                 </div>
             </div>
@@ -200,7 +200,7 @@ const MoveDialog = ({ kbs, onMove, onClose }: {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30">
             <div ref={ref} className="bg-white rounded-xl shadow-2xl w-72 max-h-80 flex flex-col overflow-hidden">
                 <div className="px-4 py-3 border-b border-gray-100 flex justify-between items-center">
-                    <span className="text-sm font-medium text-gray-700">移动到…</span>
+                    <span className="text-sm font-medium text-gray-700">Mover para…</span>
                     <button onClick={onClose} className="text-gray-400 hover:text-gray-600"><X size={16} /></button>
                 </div>
                 <div className="flex-1 overflow-y-auto p-2 text-sm">
@@ -215,7 +215,7 @@ const MoveDialog = ({ kbs, onMove, onClose }: {
                                 <span className="flex-1 truncate text-gray-700">{kb.name}</span>
                                 <button onClick={e => { e.stopPropagation(); onMove(undefined, kb.id); }}
                                     className="text-xs text-blue-500 hover:text-blue-700 px-1.5 py-0.5 rounded hover:bg-blue-50">
-                                    选择
+                                    Selecionar
                                 </button>
                             </div>
                             {expanded[kb.id] && (folders[kb.id] || []).map((f: any) => (
@@ -281,7 +281,7 @@ export const Sidebar = ({ collapsed, onToggle, onDocRenamed, onActiveKnowledgeBa
     }, [operationNotice]);
 
     const reportFailedResponse = async (response: Response) => {
-        let message = '操作失败，请稍后重试';
+        let message = 'A operação falhou, tente de novo mais tarde';
         try {
             const body = await response.json();
             message = body.error?.message || body.error || message;
@@ -306,7 +306,7 @@ export const Sidebar = ({ collapsed, onToggle, onDocRenamed, onActiveKnowledgeBa
             a.click();
             URL.revokeObjectURL(url);
         } catch {
-            setOperationError('导出失败，请稍后重试');
+            setOperationError('Falha ao exportar, tente de novo mais tarde');
         }
     };
 
@@ -331,10 +331,10 @@ export const Sidebar = ({ collapsed, onToggle, onDocRenamed, onActiveKnowledgeBa
             setContent({});
             await fetchKbs();
             if (result.knowledge_base_id) setActiveKbId(Number(result.knowledge_base_id));
-            setOperationNotice('Doco 原生迁移包已无损导入为副本');
+            setOperationNotice('Pacote nativo do Doco importado sem perdas como cópia');
             if (result.document_ids?.[0]) navigateToDoc(result.document_ids[0]);
         } catch {
-            setOperationError('导入失败，请稍后重试');
+            setOperationError('Falha ao importar, tente de novo mais tarde');
         }
     };
 
@@ -483,7 +483,7 @@ export const Sidebar = ({ collapsed, onToggle, onDocRenamed, onActiveKnowledgeBa
     // ---- 创建 ----
     const addKb = () => {
         setInputDialog({
-            title: '新建知识库', placeholder: '请输入知识库名称',
+            title: 'Nova base de conhecimento', placeholder: 'Digite o nome da base de conhecimento',
             onConfirm: async (name) => {
                 try {
                     const res = await apiFetch(`/kb`, {
@@ -499,7 +499,7 @@ export const Sidebar = ({ collapsed, onToggle, onDocRenamed, onActiveKnowledgeBa
 
     const addFolder = (kbId: number, parentId?: number) => {
         setInputDialog({
-            title: '新建文件夹', placeholder: '请输入文件夹名称',
+            title: 'Nova pasta', placeholder: 'Digite o nome da pasta',
             onConfirm: async (name) => {
                 try {
                     const body: any = { name, kb_id: kbId };
@@ -533,8 +533,8 @@ export const Sidebar = ({ collapsed, onToggle, onDocRenamed, onActiveKnowledgeBa
     const addDoc = (folderId?: number, kbId?: number, documentType: 'document' | 'spreadsheet' = 'document') => {
         const isSpreadsheet = documentType === 'spreadsheet';
         setInputDialog({
-            title: isSpreadsheet ? '新建电子表格' : '新建文档',
-            placeholder: isSpreadsheet ? '请输入电子表格标题' : '请输入文档标题',
+            title: isSpreadsheet ? 'Nova planilha' : 'Novo documento',
+            placeholder: isSpreadsheet ? 'Digite o título da planilha' : 'Digite o título do documento',
             onConfirm: async (title) => {
                 const docId = `doc_${Math.random().toString(36).substr(2, 9)}`;
                 try {
@@ -620,7 +620,7 @@ export const Sidebar = ({ collapsed, onToggle, onDocRenamed, onActiveKnowledgeBa
 
     // ---- 删除 ----
     const deleteKb = async (kbId: number) => {
-        if (!confirm('确定删除此知识库？其下所有文件夹和文档将一并删除。')) return;
+        if (!confirm('Excluir esta base de conhecimento? Todas as pastas e documentos dela serão excluídos.')) return;
         try {
             await apiFetch(`/kb/${kbId}`, { method: 'DELETE' });
             const nextKbs = kbs.filter(kb => kb.id !== kbId);
@@ -630,7 +630,7 @@ export const Sidebar = ({ collapsed, onToggle, onDocRenamed, onActiveKnowledgeBa
     };
 
     const deleteFolder = async (folderId: number, kbId: number, parentId?: number) => {
-        if (!confirm('确定删除此文件夹？其下所有文档将一并删除。')) return;
+        if (!confirm('Excluir esta pasta? Todos os documentos dela serão excluídos.')) return;
         try {
             await apiFetch(`/folders/${folderId}`, { method: 'DELETE' });
             if (parentId) {
@@ -648,7 +648,7 @@ export const Sidebar = ({ collapsed, onToggle, onDocRenamed, onActiveKnowledgeBa
     };
 
     const deleteDoc = async (docId: string, folderId?: number, kbId?: number) => {
-        if (!confirm('确定删除此文档？')) return;
+        if (!confirm('Excluir este documento?')) return;
         try {
             await apiFetch(`/docs/${docId}`, { method: 'DELETE' });
             if (folderId) {
@@ -712,16 +712,16 @@ export const Sidebar = ({ collapsed, onToggle, onDocRenamed, onActiveKnowledgeBa
 
     // ---- 右键菜单构建 ----
     const buildKbMenuItems = (kb: any): MenuItem[] => [
-        { label: '重命名', icon: <Pencil size={14} />, onClick: () => setEditingItem({ type: 'kb', id: kb.id }) },
-        { label: '导入 Doco 文件', icon: <Upload size={14} />, onClick: () => startNativeImport({ kbId: kb.id }) },
+        { label: 'Renomear', icon: <Pencil size={14} />, onClick: () => setEditingItem({ type: 'kb', id: kb.id }) },
+        { label: 'Importar arquivo Doco', icon: <Upload size={14} />, onClick: () => startNativeImport({ kbId: kb.id }) },
         {
-            label: '导出', icon: <Download size={14} />, children: [
-                { label: 'Doco 压缩包', icon: <Download size={14} />, onClick: () => exportZip(`/native-transfer/knowledge-base/${kb.id}/export`) },
-                { label: 'Markdown 压缩包', icon: <Download size={14} />, onClick: () => exportZip(`/kb/${kb.id}/export.zip`) },
+            label: 'Exportar', icon: <Download size={14} />, children: [
+                { label: 'Pacote Doco (zip)', icon: <Download size={14} />, onClick: () => exportZip(`/native-transfer/knowledge-base/${kb.id}/export`) },
+                { label: 'Pacote Markdown (zip)', icon: <Download size={14} />, onClick: () => exportZip(`/kb/${kb.id}/export.zip`) },
             ],
         },
         'divider',
-        { label: '删除', icon: <Trash2 size={14} />, onClick: () => deleteKb(kb.id), danger: true },
+        { label: 'Excluir', icon: <Trash2 size={14} />, onClick: () => deleteKb(kb.id), danger: true },
     ];
 
     const showKbMenu = (e: React.MouseEvent, kb: any) => {
@@ -730,16 +730,16 @@ export const Sidebar = ({ collapsed, onToggle, onDocRenamed, onActiveKnowledgeBa
     };
 
     const buildFolderMenuItems = (folder: any, kbId: number, parentId?: number): MenuItem[] => [
-        { label: '重命名', icon: <Pencil size={14} />, onClick: () => setEditingItem({ type: 'folder', id: folder.id }) },
-        { label: '导入 Doco 文件', icon: <Upload size={14} />, onClick: () => startNativeImport({ kbId, folderId: folder.id }) },
+        { label: 'Renomear', icon: <Pencil size={14} />, onClick: () => setEditingItem({ type: 'folder', id: folder.id }) },
+        { label: 'Importar arquivo Doco', icon: <Upload size={14} />, onClick: () => startNativeImport({ kbId, folderId: folder.id }) },
         {
-            label: '导出', icon: <Download size={14} />, children: [
-                { label: 'Doco 压缩包', icon: <Download size={14} />, onClick: () => exportZip(`/native-transfer/folder/${folder.id}/export`) },
-                { label: 'Markdown 压缩包', icon: <Download size={14} />, onClick: () => exportZip(`/folders/${folder.id}/export.zip`) },
+            label: 'Exportar', icon: <Download size={14} />, children: [
+                { label: 'Pacote Doco (zip)', icon: <Download size={14} />, onClick: () => exportZip(`/native-transfer/folder/${folder.id}/export`) },
+                { label: 'Pacote Markdown (zip)', icon: <Download size={14} />, onClick: () => exportZip(`/folders/${folder.id}/export.zip`) },
             ],
         },
         'divider',
-        { label: '删除', icon: <Trash2 size={14} />, onClick: () => deleteFolder(folder.id, kbId, parentId), danger: true },
+        { label: 'Excluir', icon: <Trash2 size={14} />, onClick: () => deleteFolder(folder.id, kbId, parentId), danger: true },
     ];
 
     const showFolderMenu = (e: React.MouseEvent, folder: any, kbId: number, parentId?: number) => {
@@ -748,14 +748,14 @@ export const Sidebar = ({ collapsed, onToggle, onDocRenamed, onActiveKnowledgeBa
     };
 
     const buildDocMenuItems = (doc: any, folderId?: number, kbId?: number): MenuItem[] => [
-        { label: '复制链接', icon: <Link size={14} />, onClick: () => navigator.clipboard.writeText(`${window.location.origin}/doc/${doc.id}`) },
-        { label: '复制', icon: <Copy size={14} />, onClick: () => addDoc(folderId, kbId, doc.document_type || 'document') },
-        { label: '导出 Doco 文件', icon: <Download size={14} />, onClick: () => exportZip(`/native-transfer/document/${doc.id}/export`) },
+        { label: 'Copiar link', icon: <Link size={14} />, onClick: () => navigator.clipboard.writeText(`${window.location.origin}/doc/${doc.id}`) },
+        { label: 'Copiar', icon: <Copy size={14} />, onClick: () => addDoc(folderId, kbId, doc.document_type || 'document') },
+        { label: 'Exportar arquivo Doco', icon: <Download size={14} />, onClick: () => exportZip(`/native-transfer/document/${doc.id}/export`) },
         'divider',
-        { label: '移动到…', icon: <FolderInput size={14} />, onClick: () => startMoveDoc(doc.id, folderId, kbId) },
-        { label: '重命名', icon: <Pencil size={14} />, onClick: () => setEditingItem({ type: 'doc', id: doc.id }) },
+        { label: 'Mover para…', icon: <FolderInput size={14} />, onClick: () => startMoveDoc(doc.id, folderId, kbId) },
+        { label: 'Renomear', icon: <Pencil size={14} />, onClick: () => setEditingItem({ type: 'doc', id: doc.id }) },
         'divider',
-        { label: '删除', icon: <Trash2 size={14} />, onClick: () => deleteDoc(doc.id, folderId, kbId), danger: true },
+        { label: 'Excluir', icon: <Trash2 size={14} />, onClick: () => deleteDoc(doc.id, folderId, kbId), danger: true },
     ];
 
     const showDocMenu = (e: React.MouseEvent, doc: any, folderId?: number, kbId?: number) => {
@@ -772,7 +772,7 @@ export const Sidebar = ({ collapsed, onToggle, onDocRenamed, onActiveKnowledgeBa
             onClick={() => navigateToDoc(doc.id)}
             onContextMenu={e => showDocMenu(e, doc, folderId, kbId)}>
             {doc.document_type === 'spreadsheet'
-                ? <Sheet aria-label="电子表格" size={14} className="mr-2 shrink-0" />
+                ? <Sheet aria-label="Planilha" size={14} className="mr-2 shrink-0" />
                 : <FileText size={14} className="mr-2 shrink-0" />}
             {editingItem?.type === 'doc' && editingItem.id === doc.id ? (
                 <InlineEdit value={doc.title}
@@ -816,9 +816,9 @@ export const Sidebar = ({ collapsed, onToggle, onDocRenamed, onActiveKnowledgeBa
                         setCtxMenu({
                             x: rect.left, y: rect.bottom + 2,
                             items: [
-                                { label: '新建文档', icon: <FileText size={14} />, onClick: () => addDoc(folder.id) },
-                                { label: '新建电子表格', icon: <Sheet size={14} />, onClick: () => addDoc(folder.id, undefined, 'spreadsheet') },
-                                { label: '新建文件夹', icon: <Folder size={14} />, onClick: () => addFolder(kbId, folder.id) },
+                                { label: 'Novo documento', icon: <FileText size={14} />, onClick: () => addDoc(folder.id) },
+                                { label: 'Nova planilha', icon: <Sheet size={14} />, onClick: () => addDoc(folder.id, undefined, 'spreadsheet') },
+                                { label: 'Nova pasta', icon: <Folder size={14} />, onClick: () => addFolder(kbId, folder.id) },
                             ]
                         });
                     }}
@@ -868,7 +868,7 @@ export const Sidebar = ({ collapsed, onToggle, onDocRenamed, onActiveKnowledgeBa
                     <input
                         value={searchQuery}
                         onChange={e => setSearchQuery(e.target.value)}
-                        placeholder="搜索文档..."
+                        placeholder="Buscar documentos..."
                         className="w-full pl-8 pr-8 py-1.5 text-base bg-gray-100 border-none rounded-md outline-none focus:bg-white focus:ring-1 focus:ring-gray-300 transition-colors placeholder:text-gray-400"
                     />
                     {searchQuery && (
@@ -884,7 +884,7 @@ export const Sidebar = ({ collapsed, onToggle, onDocRenamed, onActiveKnowledgeBa
             {searchResults !== null ? (
                 <div className="flex-1 overflow-y-auto px-2 pb-2">
                     <div className="px-3 py-1.5 text-sm text-gray-400">
-                        {searchResults.length > 0 ? `找到 ${searchResults.length} 个文档` : '无匹配结果'}
+                        {searchResults.length > 0 ? `${searchResults.length} documento(s) encontrado(s)` : 'Nenhum resultado'}
                     </div>
                     {searchResults.map(doc => (
                         <button key={doc.id}
@@ -893,7 +893,7 @@ export const Sidebar = ({ collapsed, onToggle, onDocRenamed, onActiveKnowledgeBa
                                 currentDocId === doc.id ? 'bg-blue-50 text-blue-700' : 'text-gray-600 hover:bg-gray-100'
                             }`}>
                             {doc.document_type === 'spreadsheet'
-                                ? <Sheet aria-label="电子表格" size={14} className="mr-2 shrink-0 text-[var(--accent)]" />
+                                ? <Sheet aria-label="Planilha" size={14} className="mr-2 shrink-0 text-[var(--accent)]" />
                                 : <FileText size={14} className="mr-2 shrink-0 text-gray-400" />}
                             <span className="truncate">{doc.title}</span>
                         </button>
@@ -903,17 +903,17 @@ export const Sidebar = ({ collapsed, onToggle, onDocRenamed, onActiveKnowledgeBa
                 /* 文档树 */
                 <div className="flex-1 overflow-y-auto px-2 pb-2">
                     <div className="px-3 mb-2 flex justify-between items-center">
-                        <span className="text-sm font-semibold text-gray-400 uppercase tracking-wider">知识库</span>
+                        <span className="text-sm font-semibold text-gray-400 uppercase tracking-wider">Base de conhecimento</span>
                         <div className="flex items-center gap-1">
                             <button
                                 onClick={() => startNativeImport()}
-                                title="导入 Doco 知识库"
-                                aria-label="导入 Doco 知识库"
+                                title="Importar base de conhecimento Doco"
+                                aria-label="Importar base de conhecimento Doco"
                                 className="p-0.5 hover:bg-gray-200 rounded text-gray-400 hover:text-gray-600 transition-colors"
                             >
                                 <Upload size={14} />
                             </button>
-                            <button onClick={addKb} title="新建知识库" aria-label="新建知识库" className="p-0.5 hover:bg-gray-200 rounded text-gray-400 hover:text-gray-600 transition-colors">
+                            <button onClick={addKb} title="Nova base de conhecimento" aria-label="Nova base de conhecimento" className="p-0.5 hover:bg-gray-200 rounded text-gray-400 hover:text-gray-600 transition-colors">
                                 <Plus size={14} />
                             </button>
                         </div>
@@ -942,9 +942,9 @@ export const Sidebar = ({ collapsed, onToggle, onDocRenamed, onActiveKnowledgeBa
                                         setCtxMenu({
                                             x: rect.left, y: rect.bottom + 2,
                                             items: [
-                                                { label: '新建文档', icon: <FileText size={14} />, onClick: () => addDoc(undefined, kb.id) },
-                                                { label: '新建电子表格', icon: <Sheet size={14} />, onClick: () => addDoc(undefined, kb.id, 'spreadsheet') },
-                                                { label: '新建文件夹', icon: <Folder size={14} />, onClick: () => addFolder(kb.id) },
+                                                { label: 'Novo documento', icon: <FileText size={14} />, onClick: () => addDoc(undefined, kb.id) },
+                                                { label: 'Nova planilha', icon: <Sheet size={14} />, onClick: () => addDoc(undefined, kb.id, 'spreadsheet') },
+                                                { label: 'Nova pasta', icon: <Folder size={14} />, onClick: () => addFolder(kb.id) },
                                             ]
                                         });
                                     }}
@@ -978,9 +978,9 @@ export const Sidebar = ({ collapsed, onToggle, onDocRenamed, onActiveKnowledgeBa
                     {kbs.length === 0 && (
                         <div className="px-4 py-8 text-center text-gray-400 text-sm">
                             <Library size={32} className="mx-auto mb-3 text-gray-300" />
-                            <p>还没有知识库</p>
+                            <p>Ainda não há base de conhecimento</p>
                             <button onClick={addKb} className="mt-2 text-blue-500 hover:text-blue-600 text-sm">
-                                创建第一个知识库
+                                Criar a primeira base de conhecimento
                             </button>
                         </div>
                     )}

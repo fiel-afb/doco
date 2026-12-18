@@ -15,8 +15,8 @@ export const getSuggestionItems = ({
 }) => {
     const items = [
         {
-            title: '一级标题 (H1)',
-            description: '大段落标题',
+            title: 'Título 1 (H1)',
+            description: 'Título de seção grande',
             keywords: ['h1', 'heading1', 'yjbt'],
             icon: Heading1,
             command: ({ editor, range }: any) => {
@@ -24,8 +24,8 @@ export const getSuggestionItems = ({
             },
         },
         {
-            title: '二级标题 (H2)',
-            description: '中等段落标题',
+            title: 'Título 2 (H2)',
+            description: 'Título de seção média',
             keywords: ['h2', 'heading2', 'ejbt'],
             icon: Heading2,
             command: ({ editor, range }: any) => {
@@ -33,8 +33,8 @@ export const getSuggestionItems = ({
             },
         },
         {
-            title: '三级标题 (H3)',
-            description: '小段落标题',
+            title: 'Título 3 (H3)',
+            description: 'Título de seção pequena',
             keywords: ['h3', 'heading3', 'sjbt'],
             icon: Heading3,
             command: ({ editor, range }: any) => {
@@ -42,8 +42,8 @@ export const getSuggestionItems = ({
             },
         },
         {
-            title: '无序列表',
-            description: '简单的项目列表',
+            title: 'Lista com marcadores',
+            description: 'Lista simples de itens',
             keywords: ['list', 'bullet', 'wxlb'],
             icon: List,
             command: ({ editor, range }: any) => {
@@ -51,8 +51,8 @@ export const getSuggestionItems = ({
             },
         },
         {
-            title: '有序列表',
-            description: '带序号的项目列表',
+            title: 'Lista numerada',
+            description: 'Lista com numeração',
             keywords: ['ordered', 'numbered', 'list', 'yxlb'],
             icon: ListOrdered,
             command: ({ editor, range }: any) => {
@@ -60,8 +60,8 @@ export const getSuggestionItems = ({
             },
         },
         {
-            title: '任务列表',
-            description: '带复选框的待办事项',
+            title: 'Lista de tarefas',
+            description: 'Tarefas com caixa de seleção',
             keywords: ['task', 'todo', 'rwlb'],
             icon: ListTodo,
             command: ({ editor, range }: any) => {
@@ -69,8 +69,8 @@ export const getSuggestionItems = ({
             },
         },
         {
-            title: '引用',
-            description: '捕获引述文本',
+            title: 'Citação',
+            description: 'Destacar um trecho citado',
             keywords: ['quote', 'blockquote', 'yy'],
             icon: Quote,
             command: ({ editor, range }: any) => {
@@ -78,8 +78,8 @@ export const getSuggestionItems = ({
             },
         },
         {
-            title: '代码块',
-            description: '代码片段',
+            title: 'Bloco de código',
+            description: 'Trecho de código',
             keywords: ['code', 'codeblock', 'dmk'],
             icon: Code,
             command: ({ editor, range }: any) => {
@@ -87,8 +87,8 @@ export const getSuggestionItems = ({
             },
         },
         {
-            title: '图片',
-            description: '上传或粘贴图片',
+            title: 'Imagem',
+            description: 'Enviar ou colar imagem',
             keywords: ['image', 'picture', 'tp'],
             icon: ImageIcon,
             hidden: !uploadImage,
@@ -103,12 +103,12 @@ export const getSuggestionItems = ({
                     if (!file || uploading) return
                     uploading = true
                     try {
-                        if (!uploadImage) throw new Error('当前编辑器未配置图片处理器')
+                        if (!uploadImage) throw new Error('Este editor não tem processador de imagens configurado')
                         const image = await uploadImage(file)
                         editor.chain().focus().setImage({ src: image.src, attachmentId: image.id }).run()
                     } catch (err) {
                         console.error('Upload failed:', err)
-                        alert(err instanceof Error ? err.message : '图片上传失败')
+                        alert(err instanceof Error ? err.message : 'Falha ao enviar a imagem')
                     } finally {
                         uploading = false
                     }
@@ -117,22 +117,22 @@ export const getSuggestionItems = ({
             },
         },
         {
-            title: '流程图 (Mermaid)',
-            description: '文本绘制图表',
+            title: 'Fluxograma (Mermaid)',
+            description: 'Diagrama a partir de texto',
             keywords: ['mermaid', 'flowchart', 'lct'],
             icon: Network,
             command: ({ editor, range }: any) => {
                 editor.chain().focus().deleteRange(range).insertContent({
                     type: 'mermaidBlock',
                     attrs: {
-                        code: 'graph TD\n  A[开始] --> B[核心处理]\n  B --> C[结束]'
+                        code: 'graph TD\n  A[Início] --> B[Processamento]\n  B --> C[Fim]'
                     }
                 }).run()
             },
         },
         {
-            title: 'UML 图 (PlantUML)',
-            description: '文本绘制 UML 图表',
+            title: 'Diagrama UML (PlantUML)',
+            description: 'Diagrama UML a partir de texto',
             keywords: ['plantuml', 'uml', 'sequence'],
             icon: FileCode,
             hidden: !plantUMLAvailable,
@@ -140,14 +140,14 @@ export const getSuggestionItems = ({
                 editor.chain().focus().deleteRange(range).insertContent({
                     type: 'plantUMLBlock',
                     attrs: {
-                        code: '@startuml\nAlice -> Bob: 你好\nBob --> Alice: 你好!\n@enduml'
+                        code: '@startuml\nAlice -> Bob: Olá\nBob --> Alice: Olá!\n@enduml'
                     }
                 }).run()
             },
         },
         {
-            title: '表格',
-            description: '插入可编辑表格',
+            title: 'Tabela',
+            description: 'Inserir tabela editável',
             keywords: ['table', 'bg'],
             icon: Table,
             command: ({ editor, range }: any) => {
@@ -157,8 +157,8 @@ export const getSuggestionItems = ({
             },
         },
         {
-            title: '嵌入式电子表格',
-            description: '插入支持公式、筛选和 CSV 的电子表格',
+            title: 'Planilha incorporada',
+            description: 'Inserir planilha com fórmulas, filtros e CSV',
             keywords: ['spreadsheet', 'sheet', 'excel', 'dzbg'],
             icon: Sheet,
             command: ({ editor, range }: any) => {
@@ -168,8 +168,8 @@ export const getSuggestionItems = ({
             },
         },
         {
-            title: '高亮块',
-            description: '带图标的彩色提示块',
+            title: 'Bloco de destaque',
+            description: 'Bloco colorido com ícone',
             keywords: ['callout', 'highlight', 'glk'],
             icon: Lightbulb,
             command: ({ editor, range }: any) => {
@@ -180,8 +180,8 @@ export const getSuggestionItems = ({
             },
         },
         {
-            title: '分隔线',
-            description: '插入水平分隔线',
+            title: 'Divisor',
+            description: 'Inserir linha divisória horizontal',
             keywords: ['divider', 'hr', 'fgx'],
             icon: Minus,
             command: ({ editor, range }: any) => {

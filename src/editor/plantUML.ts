@@ -8,6 +8,6 @@ export const PUBLIC_PLANTUML_SERVER = 'https://www.plantuml.com/plantuml/svg'
 export const renderPlantUMLWithPublicServer: PlantUMLRenderer = async (source, signal) => {
     const encoded = plantumlEncoder.encode(source)
     const response = await fetch(`${PUBLIC_PLANTUML_SERVER}/${encoded}`, { signal })
-    if (!response.ok) throw new Error(`PlantUML 服务返回 ${response.status}`)
+    if (!response.ok) throw new Error(`O serviço PlantUML retornou ${response.status}`)
     return response.text()
 }

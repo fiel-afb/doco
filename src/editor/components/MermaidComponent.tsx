@@ -177,7 +177,7 @@ export const MermaidComponent = (props: any) => {
                             onBlur={handleBlur}
                             autoFocus
                             spellCheck={false}
-                            placeholder="输入 Mermaid 代码..."
+                            placeholder="Digite o código Mermaid..."
                         />
                         <div className="p-4 bg-white overflow-auto max-w-full" style={diagramViewportStyle}>
                             {error ? (
@@ -197,28 +197,28 @@ export const MermaidComponent = (props: any) => {
                         onDoubleClick={handleDoubleClick}
                     >
                         {error ? (
-                            <div className="text-red-400 text-sm">解析异常: 双击以编辑修复。</div>
+                            <div className="text-red-400 text-sm">Erro de análise: clique duas vezes para editar e corrigir.</div>
                         ) : svg ? (
                             <div
                                 className={diagramContentClassName}
                                 dangerouslySetInnerHTML={{ __html: svg }}
                             />
                         ) : (
-                            <div className="text-gray-400 text-sm italic">双击编辑图表</div>
+                            <div className="text-gray-400 text-sm italic">Clique duas vezes para editar o diagrama</div>
                         )}
 
                         <div className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity flex gap-2">
                             <button
                                 onClick={() => setIsEditing(true)}
                                 className="bg-white border border-gray-200 shadow-sm p-2 rounded-md text-gray-600 hover:text-blue-600"
-                                title="编辑代码"
+                                title="Editar código"
                             >
                                 <Edit3 size={16} />
                             </button>
                             <button
                                 onClick={openFullscreen}
                                 className="bg-white border border-gray-200 shadow-sm p-2 rounded-md text-gray-600 hover:text-blue-600"
-                                title="全屏查看"
+                                title="Ver em tela cheia"
                             >
                                 <Maximize2 size={16} />
                             </button>

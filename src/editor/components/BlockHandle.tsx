@@ -577,8 +577,8 @@ export const BlockHandle = ({ editor }: { editor: Editor }) => {
                     <button
                         type="button"
                         className="doco-block-handle-trigger w-8 h-6 flex items-center justify-center rounded cursor-grab active:cursor-grabbing outline-none"
-                        title="块操作"
-                        aria-label="打开块操作菜单"
+                        title="Ações do bloco"
+                        aria-label="Abrir menu de ações do bloco"
                     >
                         <GripVertical className="w-5 h-5" />
                     </button>
@@ -606,11 +606,11 @@ export const BlockHandle = ({ editor }: { editor: Editor }) => {
                                 data-focused={fi === 0 || undefined}
                                 onMouseEnter={() => { setShowConvertMenu(true) }}
                                 onFocus={() => setFocusIndex(0)}
-                                aria-label="打开块类型转换菜单"
+                                aria-label="Abrir menu de conversão de bloco"
                             >
                                 <span className="flex items-center">
                                     <Type className="w-4 h-4 mr-3 text-gray-400" />
-                                    转换为
+                                    Converter em
                                 </span>
                                 <ChevronRight className="w-3.5 h-3.5 text-gray-400" />
                             </button>
@@ -620,24 +620,24 @@ export const BlockHandle = ({ editor }: { editor: Editor }) => {
                             {/* 折叠/展开（仅多行块显示） */}
                             {showCollapse && (
                                 <>
-                                    <MenuItem icon={ChevronsUpDown} label={isCollapsed() ? '展开' : '折叠'} shortcut="collapse" onClick={handleToggleCollapse} focused={fi === 1} />
+                                    <MenuItem icon={ChevronsUpDown} label={isCollapsed() ? 'Expandir' : 'Recolher'} shortcut="collapse" onClick={handleToggleCollapse} focused={fi === 1} />
                                     <div className="h-px bg-gray-100 my-1" />
                                 </>
                             )}
 
                             {/* 剪切 / 复制 / 粘贴区 */}
-                            <MenuItem icon={Scissors} label="剪切" shortcut="cut" onClick={handleCut} focused={fi === 1 + o} />
-                            <MenuItem icon={Copy} label="复制" shortcut="copy" onClick={handleCopy} focused={fi === 2 + o} />
-                            <MenuItem icon={FileText} label="复制为纯文本" shortcut="copyAsText" onClick={handleCopyAsText} focused={fi === 3 + o} />
-                            <MenuItem icon={Code} label="复制为 Markdown" shortcut="copyAsMarkdown" onClick={handleCopyAsMarkdown} focused={fi === 4 + o} />
+                            <MenuItem icon={Scissors} label="Recortar" shortcut="cut" onClick={handleCut} focused={fi === 1 + o} />
+                            <MenuItem icon={Copy} label="Copiar" shortcut="copy" onClick={handleCopy} focused={fi === 2 + o} />
+                            <MenuItem icon={FileText} label="Copiar como texto puro" shortcut="copyAsText" onClick={handleCopyAsText} focused={fi === 3 + o} />
+                            <MenuItem icon={Code} label="Copiar como Markdown" shortcut="copyAsMarkdown" onClick={handleCopyAsMarkdown} focused={fi === 4 + o} />
 
                             <div className="h-px bg-gray-100 my-1" />
 
                             {/* 块操作区 */}
-                            <MenuItem icon={CopyPlus} label="复制块" shortcut="duplicate" onClick={handleDuplicate} focused={fi === 5 + o} />
-                            <MenuItem icon={ArrowUpToLine} label="向上移动" shortcut="moveUp" onClick={handleMoveUp} focused={fi === 6 + o} />
-                            <MenuItem icon={ArrowDownToLine} label="向下移动" shortcut="moveDown" onClick={handleMoveDown} focused={fi === 7 + o} />
-                            <MenuItem icon={Plus} label="在下方插入" shortcut="addBelow" onClick={handleAddBelow} focused={fi === 8 + o} />
+                            <MenuItem icon={CopyPlus} label="Copiar bloco" shortcut="duplicate" onClick={handleDuplicate} focused={fi === 5 + o} />
+                            <MenuItem icon={ArrowUpToLine} label="Mover para cima" shortcut="moveUp" onClick={handleMoveUp} focused={fi === 6 + o} />
+                            <MenuItem icon={ArrowDownToLine} label="Mover para baixo" shortcut="moveDown" onClick={handleMoveDown} focused={fi === 7 + o} />
+                            <MenuItem icon={Plus} label="Inserir abaixo" shortcut="addBelow" onClick={handleAddBelow} focused={fi === 8 + o} />
 
                             <div className="h-px bg-gray-100 my-1" />
 
@@ -647,10 +647,10 @@ export const BlockHandle = ({ editor }: { editor: Editor }) => {
                                 className="doco-block-menu-item doco-block-menu-delete flex items-center px-3 py-1.5 rounded-md transition-colors w-full text-left"
                                 data-focused={fi === 9 + o || undefined}
                                 onClick={handleDelete}
-                                aria-label={actionTooltip('删除', 'delete')}
+                                aria-label={actionTooltip('Excluir', 'delete')}
                             >
                                 <Trash2 className="w-4 h-4 mr-3 text-red-400" />
-                                删除
+                                Excluir
                                 <kbd className="ml-auto font-sans text-[13px] leading-none font-medium tracking-[0.01em] text-[#b53333]">
                                     {shortcutLabel('delete')}
                                 </kbd>
@@ -666,19 +666,19 @@ export const BlockHandle = ({ editor }: { editor: Editor }) => {
                                 onKeyDown={handleConvertKeyDown}
                                 onMouseLeave={() => setShowConvertMenu(false)}
                             >
-                                <ConvertItem icon={Pilcrow} label="正文" shortcut="paragraph" onClick={() => handleConvert('paragraph')} focused={ci === 0} />
-                                <ConvertItem icon={Heading1} label="一级标题" shortcut="heading1" onClick={() => handleConvert('heading', 1)} focused={ci === 1} />
-                                <ConvertItem icon={Heading2} label="二级标题" shortcut="heading2" onClick={() => handleConvert('heading', 2)} focused={ci === 2} />
-                                <ConvertItem icon={Heading3} label="三级标题" shortcut="heading3" onClick={() => handleConvert('heading', 3)} focused={ci === 3} />
+                                <ConvertItem icon={Pilcrow} label="Texto" shortcut="paragraph" onClick={() => handleConvert('paragraph')} focused={ci === 0} />
+                                <ConvertItem icon={Heading1} label="Título 1" shortcut="heading1" onClick={() => handleConvert('heading', 1)} focused={ci === 1} />
+                                <ConvertItem icon={Heading2} label="Título 2" shortcut="heading2" onClick={() => handleConvert('heading', 2)} focused={ci === 2} />
+                                <ConvertItem icon={Heading3} label="Título 3" shortcut="heading3" onClick={() => handleConvert('heading', 3)} focused={ci === 3} />
                                 <div className="h-px bg-gray-100 my-1" />
-                                <ConvertItem icon={List} label="无序列表" shortcut="bulletList" onClick={() => handleConvert('bulletList')} focused={ci === 4} />
-                                <ConvertItem icon={ListOrdered} label="有序列表" shortcut="orderedList" onClick={() => handleConvert('orderedList')} focused={ci === 5} />
-                                <ConvertItem icon={ListChecks} label="待办列表" shortcut="taskList" onClick={() => handleConvert('taskList')} focused={ci === 6} />
+                                <ConvertItem icon={List} label="Lista com marcadores" shortcut="bulletList" onClick={() => handleConvert('bulletList')} focused={ci === 4} />
+                                <ConvertItem icon={ListOrdered} label="Lista numerada" shortcut="orderedList" onClick={() => handleConvert('orderedList')} focused={ci === 5} />
+                                <ConvertItem icon={ListChecks} label="Lista de tarefas" shortcut="taskList" onClick={() => handleConvert('taskList')} focused={ci === 6} />
                                 <div className="h-px bg-gray-100 my-1" />
-                                <ConvertItem icon={Quote} label="引用" shortcut="blockquote" onClick={() => handleConvert('blockquote')} focused={ci === 7} />
-                                <ConvertItem icon={Code} label="代码块" shortcut="codeBlock" onClick={() => handleConvert('codeBlock')} focused={ci === 8} />
-                                <ConvertItem icon={Lightbulb} label="高亮块" shortcut="calloutBlock" onClick={() => handleConvert('calloutBlock')} focused={ci === 9} />
-                                <ConvertItem icon={Minus} label="分隔线" shortcut="horizontalRule" onClick={() => handleConvert('horizontalRule')} focused={ci === 10} />
+                                <ConvertItem icon={Quote} label="Citação" shortcut="blockquote" onClick={() => handleConvert('blockquote')} focused={ci === 7} />
+                                <ConvertItem icon={Code} label="Bloco de código" shortcut="codeBlock" onClick={() => handleConvert('codeBlock')} focused={ci === 8} />
+                                <ConvertItem icon={Lightbulb} label="Bloco de destaque" shortcut="calloutBlock" onClick={() => handleConvert('calloutBlock')} focused={ci === 9} />
+                                <ConvertItem icon={Minus} label="Divisor" shortcut="horizontalRule" onClick={() => handleConvert('horizontalRule')} focused={ci === 10} />
                             </div>
                         )}
                     </Popover.Content>

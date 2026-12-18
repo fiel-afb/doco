@@ -41,7 +41,7 @@ const LoginPanel = () => {
             setError('')
             await signInWithGoogleCredential(response.credential)
           } catch (err) {
-            setError(err instanceof Error ? err.message : 'Google 登录失败')
+            setError(err instanceof Error ? err.message : 'Falha no login com Google')
           }
         },
       })
@@ -69,7 +69,7 @@ const LoginPanel = () => {
       document.head.appendChild(script)
     }
     script.addEventListener('load', renderButton)
-    script.addEventListener('error', () => setError('Google 登录脚本加载失败'))
+    script.addEventListener('error', () => setError('Falha ao carregar o script de login do Google'))
 
     return () => {
       cancelled = true
@@ -87,7 +87,7 @@ const LoginPanel = () => {
       setEmailStep('code')
       setCooldown(result.retryAfterSeconds || 60)
     } catch (err) {
-      setError(err instanceof Error ? err.message : '验证码发送失败')
+      setError(err instanceof Error ? err.message : 'Falha ao enviar o código')
     } finally {
       setSubmitting(false)
     }
@@ -101,7 +101,7 @@ const LoginPanel = () => {
       setError('')
       await signInWithEmailCode(email, code)
     } catch (err) {
-      setError(err instanceof Error ? err.message : '邮箱登录失败')
+      setError(err instanceof Error ? err.message : 'Falha no login por e-mail')
     } finally {
       setSubmitting(false)
     }
@@ -109,15 +109,15 @@ const LoginPanel = () => {
 
   return (
     <div className="lp-login-card">
-      <h2>登录 Doco</h2>
+      <h2>Entrar no Doco</h2>
       <PasswordLogin />
-      <p className="lp-login-hint" style={{ textAlign: 'center', margin: '2px 0 10px' }}>或使用邮箱验证码</p>
-      <p>使用邮箱或 Google 账号继续</p>
+      <p className="lp-login-hint" style={{ textAlign: 'center', margin: '2px 0 10px' }}>Ou use o código por e-mail</p>
+      <p>Continue com e-mail ou conta Google</p>
 
       <form onSubmit={emailStep === 'email' ? (event) => { event.preventDefault(); void sendEmailCode() } : verifyEmailCode}>
         {emailStep === 'email' ? (
           <>
-            <label htmlFor="login-email">邮箱地址</label>
+            <label htmlFor="login-email">Endereço de e-mail</label>
             <div className="lp-login-field">
               <Mail size={16} />
               <input
@@ -133,7 +133,7 @@ const LoginPanel = () => {
             </div>
             <button type="submit" disabled={submitting} className="lp-login-submit">
               {submitting && <LoaderCircle size={15} className="animate-spin" />}
-              发送验证码
+              Enviar código
             </button>
           </>
         ) : (
@@ -143,10 +143,10 @@ const LoginPanel = () => {
               onClick={() => { setEmailStep('email'); setCode(''); setError('') }}
               className="lp-login-back"
             >
-              <ArrowLeft size={13} /> 更换邮箱
+              <ArrowLeft size={13} /> Trocar e-mail
             </button>
-            <label htmlFor="login-code">输入 6 位验证码</label>
-            <p className="lp-login-hint">验证码已发送至 {email}</p>
+            <label htmlFor="login-code">Digite o código de 6 dígitos</label>
+            <p className="lp-login-hint">Código enviado para {email}</p>
             <input
               id="login-code"
               type="text"
@@ -162,7 +162,7 @@ const LoginPanel = () => {
             />
             <button type="submit" disabled={submitting || code.length !== 6} className="lp-login-submit">
               {submitting && <LoaderCircle size={15} className="animate-spin" />}
-              登录
+              Entrar
             </button>
             <button
               type="button"
@@ -170,7 +170,7 @@ const LoginPanel = () => {
               onClick={() => void sendEmailCode()}
               className="lp-login-resend"
             >
-              {cooldown > 0 ? `${cooldown} 秒后可重新发送` : '重新发送验证码'}
+              {cooldown > 0 ? `${cooldown} s para reenviar` : 'Reenviar código'}
             </button>
           </>
         )}
@@ -178,7 +178,7 @@ const LoginPanel = () => {
 
       {googleClientId && (
         <>
-          <div className="lp-login-divider">或</div>
+          <div className="lp-login-divider">ou</div>
           <div ref={buttonRef} className="lp-login-google" />
         </>
       )}
@@ -188,16 +188,16 @@ const LoginPanel = () => {
 }
 
 const FEATURES: ReadonlyArray<{ index: string; title: string; desc: string; href?: string; login?: boolean }> = [
-  { index: '01', title: '多端实时同步', desc: '基于 Yjs CRDT，手机电脑随时续写，编辑自动合并', href: '#sync' },
-  { index: '02', title: '知识库管理', desc: '知识库、文件夹、文档层级组织，随取随用', login: true },
-  { index: '03', title: '图表与代码', desc: 'Mermaid、PlantUML、代码高亮，技术写作一步到位', href: '#create' },
-  { index: '04', title: '自由导入导出', desc: 'Markdown / Word / PDF 导入，单文档或整库导出', href: '#io' },
+  { index: '01', title: 'Sincronização em tempo real', desc: 'Baseado em Yjs CRDT: continue no celular ou no computador, as edições se mesclam sozinhas', href: '#sync' },
+  { index: '02', title: 'Bases de conhecimento', desc: 'Organização em bases, pastas e documentos, sempre à mão', login: true },
+  { index: '03', title: 'Diagramas e código', desc: 'Mermaid, PlantUML e realce de código: escrita técnica num só lugar', href: '#create' },
+  { index: '04', title: 'Importação e exportação livres', desc: 'Importe Markdown / Word / PDF; exporte um documento ou a base inteira', href: '#io' },
 ]
 
 const STEPS = [
-  { index: 'Ⅰ', title: '本地优先', desc: '所有更改先写入浏览器本地存储，离线也能完整编辑，打开即用。' },
-  { index: 'Ⅱ', title: '增量同步', desc: '联网后仅交换 Yjs 二进制增量，同步轻量、迅速，不争抢你的注意力。' },
-  { index: 'Ⅲ', title: '自动合并', desc: 'CRDT 算法在后台消解多端冲突，你只管书写，历史永不丢失。' },
+  { index: 'Ⅰ', title: 'Local primeiro', desc: 'Toda alteração vai antes para o armazenamento local do navegador: edição completa mesmo offline.' },
+  { index: 'Ⅱ', title: 'Sincronização incremental', desc: 'Com conexão, só trafegam os deltas binários do Yjs: sincronização leve e rápida, sem disputar sua atenção.' },
+  { index: 'Ⅲ', title: 'Mesclagem automática', desc: 'O algoritmo CRDT resolve em segundo plano os conflitos entre dispositivos; você só escreve, e o histórico nunca se perde.' },
 ] as const
 
 /** 真实产品画面：保留轻量窗口语义，让截图自然融入杂志式版面。 */
@@ -233,12 +233,12 @@ const CodeDiagramMedia = ({ parallax }: { parallax?: number }) => (
     <div className="lp-code-mock">
       <pre className="lp-code-mock-src" aria-hidden="true"><code>{''}
 <span className="c-kw">flowchart</span> LR{'\n'}
-{'  '}灵感 <span className="c-arrow">--&gt;</span> 写作{'\n'}
-{'  '}写作 <span className="c-arrow">--&gt;</span> 发布{'\n'}
-{'  '}发布 <span className="c-arrow">-.-&gt;</span> <span className="c-node">灵感</span>
+{'  '}Ideia <span className="c-arrow">--&gt;</span> Escrita{'\n'}
+{'  '}Escrita <span className="c-arrow">--&gt;</span> Publicação{'\n'}
+{'  '}Publicação <span className="c-arrow">-.-&gt;</span> <span className="c-node">Ideia</span>
       </code></pre>
       <div className="lp-code-mock-diagram">
-        <svg viewBox="0 0 320 92" role="img" aria-label="流程图：灵感、写作、发布循环">
+        <svg viewBox="0 0 320 92" role="img" aria-label="Fluxograma: ciclo de ideia, escrita e publicação">
           <defs>
             <marker id="lp-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
               <path d="M0 0 L8 4 L0 8 z" fill="#98a1b0" />
@@ -250,9 +250,9 @@ const CodeDiagramMedia = ({ parallax }: { parallax?: number }) => (
           <rect x="10" y="20" width="72" height="36" rx="8" fill="#ffffff" stroke="#b9552f" />
           <rect x="122" y="20" width="72" height="36" rx="8" fill="#ffffff" stroke="#b9552f" />
           <rect x="234" y="20" width="72" height="36" rx="8" fill="#fbe9e0" stroke="#b9552f" />
-          <text x="46" y="43" textAnchor="middle" fontSize="12" fill="#111827">灵感</text>
-          <text x="158" y="43" textAnchor="middle" fontSize="12" fill="#111827">写作</text>
-          <text x="270" y="43" textAnchor="middle" fontSize="12" fill="#111827">发布</text>
+          <text x="46" y="43" textAnchor="middle" fontSize="12" fill="#111827">Ideia</text>
+          <text x="158" y="43" textAnchor="middle" fontSize="12" fill="#111827">Escrita</text>
+          <text x="270" y="43" textAnchor="middle" fontSize="12" fill="#111827">Publicação</text>
         </svg>
       </div>
     </div>
@@ -298,7 +298,7 @@ export const HomePage = () => {
   }, [loginOpen])
 
   useEffect(() => {
-    document.title = 'Doco · 知识库与写作空间'
+    document.title = 'Doco · Base de conhecimento e espaço de escrita'
 
     // 锚点平滑滚动仅在本页生效，卸载时还原，避免影响应用内滚动
     const root = document.documentElement
@@ -368,16 +368,16 @@ export const HomePage = () => {
     <div className="landing">
       <header className={`lp-header${scrolled ? ' is-scrolled' : ''}`}>
         <div className="lp-container lp-header-inner">
-          <a href="#top" className="lp-header-brand" aria-label="Doco 首页"><DocoWordmark /></a>
+          <a href="#top" className="lp-header-brand" aria-label="Página inicial do Doco"><DocoWordmark /></a>
           <nav className="lp-nav">
-            <a className="lp-nav-link" href="#features">特性</a>
-            <a className="lp-nav-link" href="#sync">协同</a>
-            <a className="lp-nav-link" href="#data">数据</a>
-            <a className="lp-nav-link" href="/api-docs" target="_blank" rel="noreferrer">API 文档</a>
+            <a className="lp-nav-link" href="#features">Recursos</a>
+            <a className="lp-nav-link" href="#sync">Colaboração</a>
+            <a className="lp-nav-link" href="#data">Dados</a>
+            <a className="lp-nav-link" href="/api-docs" target="_blank" rel="noreferrer">Documentação da API</a>
             {user ? (
-              <Link className="lp-button" to="/app">进入工作区</Link>
+              <Link className="lp-button" to="/app">Entrar no espaço de trabalho</Link>
             ) : (
-              <button type="button" className="lp-button" onClick={() => setLoginOpen(true)}>登录</button>
+              <button type="button" className="lp-button" onClick={() => setLoginOpen(true)}>Entrar</button>
             )}
           </nav>
         </div>
@@ -389,28 +389,27 @@ export const HomePage = () => {
           <GhostWord word="Doco" speed={-0.06} style={{ left: '-3%', bottom: '-10%' }} />
           <div className="lp-container lp-hero-grid">
             <div data-parallax={0.03}>
-              <span className="lp-eyebrow" data-reveal>Doco — 知识库与写作空间</span>
+              <span className="lp-eyebrow" data-reveal>Doco — Base de conhecimento e espaço de escrita</span>
               <h1 className="lp-display lp-hero-title" data-reveal style={{ transitionDelay: '80ms' }}>
-                为思想
+                Para as ideias,
                 <br />
-                造一间<em>书房</em>
+                um <em>escritório</em>
               </h1>
               <p className="lp-lead lp-hero-lead" data-reveal style={{ transitionDelay: '160ms' }}>
-                富文本编辑、多端实时同步、图表与代码、Markdown 自由导出——
-                Doco 把你的文档与知识，安静地沉淀在一处。
+                Edição de texto formatado, sincronização em tempo real, diagramas e código, exportação livre em Markdown — o Doco guarda seus documentos e seu conhecimento, em silêncio, num só lugar.
               </p>
               <div className="lp-hero-actions" data-reveal style={{ transitionDelay: '240ms' }}>
                 {user ? (
-                  <Link className="lp-button" to="/app">进入工作区</Link>
+                  <Link className="lp-button" to="/app">Entrar no espaço de trabalho</Link>
                 ) : (
-                  <button type="button" className="lp-button" onClick={() => setLoginOpen(true)}>开始写作</button>
+                  <button type="button" className="lp-button" onClick={() => setLoginOpen(true)}>Começar a escrever</button>
                 )}
-                <a className="lp-button lp-button--ghost" href="#features">了解特性</a>
+                <a className="lp-button lp-button--ghost" href="#features">Conhecer os recursos</a>
               </div>
               <div className="lp-hero-meta" data-reveal style={{ transitionDelay: '320ms' }}>
-                <div className="lp-hero-meta-item"><strong>本地优先</strong>Local First</div>
-                <div className="lp-hero-meta-item"><strong>实时协同</strong>Yjs · CRDT</div>
-                <div className="lp-hero-meta-item"><strong>自由导出</strong>Markdown</div>
+                <div className="lp-hero-meta-item"><strong>Local primeiro</strong>Local First</div>
+                <div className="lp-hero-meta-item"><strong>Colaboração em tempo real</strong>Yjs · CRDT</div>
+                <div className="lp-hero-meta-item"><strong>Exportação livre</strong>Markdown</div>
               </div>
             </div>
 
@@ -430,11 +429,11 @@ export const HomePage = () => {
           <GhostWord word="Write" speed={0.1} style={{ left: '50%', top: '50%', transform: 'translate(-50%, -50%)' }} />
           <div className="lp-container">
             <blockquote className="lp-display lp-statement-quote" data-reveal data-parallax={0.04}>
-              「工具应当隐去，
+              “A ferramenta deve desaparecer,
               <br />
-              只留下你与<em>文字</em>。」
+              ficando só você e <em>o texto</em>.”
             </blockquote>
-            <p className="lp-statement-note" data-reveal style={{ transitionDelay: '120ms' }}>Doco 的设计信条</p>
+            <p className="lp-statement-note" data-reveal style={{ transitionDelay: '120ms' }}>O credo de design do Doco</p>
           </div>
         </section>
 
@@ -446,11 +445,11 @@ export const HomePage = () => {
               <div>
                 <span className="lp-eyebrow" data-reveal>Capabilities</span>
                 <h2 className="lp-display lp-section-title" data-reveal style={{ transitionDelay: '80ms' }}>
-                  一间书房的<em>全部陈设</em>
+                  Um escritório <em>completo</em>
                 </h2>
               </div>
               <p className="lp-section-aside" data-reveal style={{ transitionDelay: '160ms' }}>
-                从灵感到成稿，从个人笔记到团队知识库——每一件器物都为长文写作而打磨。
+                Da ideia ao texto final, da nota pessoal à base de conhecimento da equipe — cada peça foi lapidada para a escrita longa.
               </p>
             </div>
             <div>
@@ -486,12 +485,12 @@ export const HomePage = () => {
             <div data-parallax={0.03}>
               <span className="lp-eyebrow" data-reveal>Expression</span>
               <h2 className="lp-display lp-section-title" data-reveal style={{ transitionDelay: '80ms' }}>
-                图表与代码，<br />信手<em>拈来</em>
+                Diagramas e código,<br />na ponta <em>dos dedos</em>
               </h2>
               <ul className="lp-editorial-list">
-                <li data-reveal style={{ transitionDelay: '140ms' }}>Mermaid 围栏代码一键成图，流程图、时序图随手画</li>
-                <li data-reveal style={{ transitionDelay: '220ms' }}>PlantUML 架构图原生支持，设计文档图文并茂</li>
-                <li data-reveal style={{ transitionDelay: '300ms' }}>代码块语法高亮，技术写作无需离开编辑器</li>
+                <li data-reveal style={{ transitionDelay: '140ms' }}>Bloco Mermaid vira diagrama num clique: fluxogramas e diagramas de sequência à mão</li>
+                <li data-reveal style={{ transitionDelay: '220ms' }}>Suporte nativo a diagramas de arquitetura PlantUML: documentos de design com texto e imagem</li>
+                <li data-reveal style={{ transitionDelay: '300ms' }}>Realce de sintaxe nos blocos de código: escrita técnica sem sair do editor</li>
               </ul>
             </div>
             <CodeDiagramMedia parallax={0.09} />
@@ -504,7 +503,7 @@ export const HomePage = () => {
           <div className="lp-container">
             <span className="lp-eyebrow" data-reveal>Synchronisation</span>
             <h2 className="lp-display lp-section-title" data-reveal data-parallax={0.03} style={{ transitionDelay: '80ms' }}>
-              多端同步，<br />如<em>呼吸</em>般自然
+              Sincronização entre dispositivos,<br />natural como <em>respirar</em>
             </h2>
             <div className="lp-steps">
               {STEPS.map((step, i) => (
@@ -518,8 +517,8 @@ export const HomePage = () => {
             <div style={{ marginTop: '4.5rem' }}>
               <ProductMedia
                 src={syncAbstractImage}
-                alt="三张由陶土色墨带相连的纸张，抽象表达同一份内容在多端保持同步"
-                label="同步发生于无形"
+                alt="Três folhas ligadas por uma faixa cor de terracota, representando o mesmo conteúdo sincronizado entre dispositivos"
+                label="A sincronização acontece sem você ver"
                 parallax={0.1}
               />
             </div>
@@ -534,28 +533,28 @@ export const HomePage = () => {
               <div>
                 <span className="lp-eyebrow" data-reveal>Import &amp; Export</span>
                 <h2 className="lp-display lp-section-title" data-reveal style={{ transitionDelay: '80ms' }}>
-                  自由<em>导入导出</em>
+                  Livre para <em>importar e exportar</em>
                 </h2>
               </div>
               <p className="lp-section-aside" data-reveal style={{ transitionDelay: '160ms' }}>
-                迁入无门槛，离开无羁绊——文档以开放格式存在，随时来去自由。
+                Entrar sem barreiras, sair sem amarras — os documentos existem em formato aberto, livres para ir e vir.
               </p>
             </div>
             <div className="lp-io-grid">
               <div className="lp-io-card" data-reveal data-parallax={0.04}>
-                <div className="lp-io-card-head"><FileUp size={14} /> 导入</div>
+                <div className="lp-io-card-head"><FileUp size={14} /> Importar</div>
                 <ul>
-                  <li data-reveal style={{ transitionDelay: '80ms' }}><FileCode size={15} /><span>Markdown</span><em>.md 直接拖入</em></li>
-                  <li data-reveal style={{ transitionDelay: '160ms' }}><FileType size={15} /><span>Word</span><em>.docx 保留排版</em></li>
-                  <li data-reveal style={{ transitionDelay: '240ms' }}><FileText size={15} /><span>PDF</span><em>提取正文成稿</em></li>
+                  <li data-reveal style={{ transitionDelay: '80ms' }}><FileCode size={15} /><span>Markdown</span><em>.md: é só arrastar</em></li>
+                  <li data-reveal style={{ transitionDelay: '160ms' }}><FileType size={15} /><span>Word</span><em>.docx: mantém a formatação</em></li>
+                  <li data-reveal style={{ transitionDelay: '240ms' }}><FileText size={15} /><span>PDF</span><em>Extrai o texto para rascunho</em></li>
                 </ul>
               </div>
               <div className="lp-io-card" data-reveal data-parallax={0.06} style={{ transitionDelay: '120ms' }}>
-                <div className="lp-io-card-head"><FileDown size={14} /> 导出</div>
+                <div className="lp-io-card-head"><FileDown size={14} /> Exportar</div>
                 <ul>
-                  <li data-reveal style={{ transitionDelay: '200ms' }}><FileCode size={15} /><span>Markdown</span><em>单文档实时导出</em></li>
-                  <li data-reveal style={{ transitionDelay: '280ms' }}><FileArchive size={15} /><span>ZIP</span><em>整库或文件夹打包</em></li>
-                  <li data-reveal style={{ transitionDelay: '360ms' }}><Newspaper size={15} /><span>HTML</span><em>内联样式直接粘贴</em></li>
+                  <li data-reveal style={{ transitionDelay: '200ms' }}><FileCode size={15} /><span>Markdown</span><em>Exportação de um documento na hora</em></li>
+                  <li data-reveal style={{ transitionDelay: '280ms' }}><FileArchive size={15} /><span>ZIP</span><em>Base inteira ou pasta em pacote</em></li>
+                  <li data-reveal style={{ transitionDelay: '360ms' }}><Newspaper size={15} /><span>HTML</span><em>Estilos inline, é só colar</em></li>
                 </ul>
               </div>
             </div>
@@ -569,23 +568,23 @@ export const HomePage = () => {
             <div data-parallax={0.03}>
               <span className="lp-eyebrow" data-reveal>Data Ownership</span>
               <h2 className="lp-display lp-section-title" data-reveal style={{ transitionDelay: '80ms' }}>
-                你的数据，<br />始终<em>属于你</em>
+                Seus dados,<br />sempre <em>seus</em>
               </h2>
               <ul className="lp-editorial-list">
-                <li data-reveal style={{ transitionDelay: '140ms' }}>文档本地优先存储，服务器只是你的同步与备份端</li>
-                <li data-reveal style={{ transitionDelay: '220ms' }}>单文档导出 Markdown，整个知识库打包 ZIP，随时带走</li>
-                <li data-reveal style={{ transitionDelay: '300ms' }}>开放 REST API，用脚本自由读写你的每一篇文档</li>
+                <li data-reveal style={{ transitionDelay: '140ms' }}>Documentos guardados primeiro localmente; o servidor é só sua ponta de sincronização e backup</li>
+                <li data-reveal style={{ transitionDelay: '220ms' }}>Exporte um documento em Markdown ou a base inteira em ZIP, leve quando quiser</li>
+                <li data-reveal style={{ transitionDelay: '300ms' }}>API REST aberta: leia e escreva cada documento por script</li>
               </ul>
               <div data-reveal style={{ transitionDelay: '380ms', marginTop: '2.4rem' }}>
                 <a className="lp-button lp-button--ghost" href="/api-docs" target="_blank" rel="noreferrer">
-                  查看 API 文档 <ArrowUpRight size={14} />
+                  Ver documentação da API <ArrowUpRight size={14} />
                 </a>
               </div>
             </div>
             <ProductMedia
               src={productEditorImage}
-              alt="Doco 产品界面，左侧为知识库目录，右侧文档包含任务清单与从灵感到发布的流程图"
-              label="真实界面 · 文档、知识库与开放能力"
+              alt="Interface do Doco: à esquerda a árvore da base de conhecimento, à direita um documento com lista de tarefas e fluxograma da ideia à publicação"
+              label="Interface real · documentos, base de conhecimento e recursos abertos"
               parallax={0.09}
             />
           </div>
@@ -595,17 +594,17 @@ export const HomePage = () => {
       <footer className="lp-footer">
         <div className="lp-container">
           <div className="lp-footer-top">
-            <p className="lp-footer-slogan" style={{ margin: 0 }}>书写，值得被认真对待。</p>
+            <p className="lp-footer-slogan" style={{ margin: 0 }}>Escrever merece ser levado a sério.</p>
             <div className="lp-footer-links">
-              <a href="#features">特性</a>
-              <a href="#sync">协同</a>
-              <a href="#data">数据</a>
-              <a href="/api-docs" target="_blank" rel="noreferrer">API 文档</a>
+              <a href="#features">Recursos</a>
+              <a href="#sync">Colaboração</a>
+              <a href="#data">Dados</a>
+              <a href="/api-docs" target="_blank" rel="noreferrer">Documentação da API</a>
             </div>
           </div>
           <div className="lp-footer-bottom">
             <span>© MMXXVI Doco</span>
-            <span>多端实时同步 · 富文本编辑 · 数据本地优先</span>
+            <span>Sincronização em tempo real · Texto formatado · Dados locais primeiro</span>
           </div>
         </div>
       </footer>
@@ -616,10 +615,10 @@ export const HomePage = () => {
             className="lp-login-modal"
             role="dialog"
             aria-modal="true"
-            aria-label="登录 Doco"
+            aria-label="Entrar no Doco"
             onClick={(event) => event.stopPropagation()}
           >
-            <button type="button" className="lp-login-close" onClick={() => setLoginOpen(false)} aria-label="关闭">
+            <button type="button" className="lp-login-close" onClick={() => setLoginOpen(false)} aria-label="Fechar">
               <X size={16} />
             </button>
             <LoginPanel />

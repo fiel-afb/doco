@@ -23,16 +23,16 @@ const EmptyState = () => (
     <div className="w-16 h-16 rounded-2xl bg-gray-100 flex items-center justify-center mb-5">
       <FileText size={28} className="text-gray-300" />
     </div>
-    <p className="text-base font-medium text-gray-500 mb-2">选择或创建一个文档</p>
-    <p className="text-sm text-gray-400">从左侧知识库中打开文档，或新建一个开始写作</p>
+    <p className="text-base font-medium text-gray-500 mb-2">Selecione ou crie um documento</p>
+    <p className="text-sm text-gray-400">Abra um documento na base de conhecimento à esquerda, ou crie um novo para começar a escrever</p>
     <div className="mt-8 flex flex-col gap-2 text-xs text-gray-400">
       <div className="flex items-center gap-2">
         <kbd className="px-1.5 py-0.5 bg-gray-100 rounded text-gray-500 font-mono">/</kbd>
-        <span>唤起命令菜单</span>
+        <span>Abrir o menu de comandos</span>
       </div>
       <div className="flex items-center gap-2">
         <kbd className="px-1.5 py-0.5 bg-gray-100 rounded text-gray-500 font-mono">Markdown</kbd>
-        <span>支持 Markdown 语法</span>
+        <span>Aceita sintaxe Markdown</span>
       </div>
     </div>
   </div>
@@ -41,7 +41,7 @@ const EmptyState = () => (
 const LoadingScreen = () => (
   <div className="h-screen bg-gray-50 flex flex-col items-center justify-center gap-3 text-sm text-gray-400">
     <DocoLogo className="h-9 w-9" />
-    <span>正在载入...</span>
+    <span>Carregando...</span>
   </div>
 )
 
@@ -78,9 +78,9 @@ const LogoutConfirmDialog = ({ onConfirm, onClose }: {
         aria-describedby="logout-dialog-description"
         className="w-full max-w-sm rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] p-6 shadow-[0_4px_24px_rgba(0,0,0,0.08)]"
       >
-        <h2 id="logout-dialog-title" className="text-lg font-medium text-[var(--text-primary)]">确认退出登录？</h2>
+        <h2 id="logout-dialog-title" className="text-lg font-medium text-[var(--text-primary)]">Sair da conta?</h2>
         <p id="logout-dialog-description" className="mt-2 text-sm leading-6 text-[var(--text-secondary)]">
-          退出后，需要重新使用邮箱或 Google 账号登录才能访问你的知识库。
+          Depois de sair, será preciso entrar de novo com e-mail ou conta Google para acessar suas bases de conhecimento.
         </p>
         <div className="mt-6 flex justify-end gap-2">
           <button
@@ -90,7 +90,7 @@ const LogoutConfirmDialog = ({ onConfirm, onClose }: {
             autoFocus
             className="min-h-11 rounded-lg bg-[var(--surface-hover)] px-4 py-2 text-sm text-[var(--text-secondary)] shadow-[0_0_0_1px_var(--border-strong)] transition-colors hover:text-[var(--text-primary)] disabled:cursor-not-allowed disabled:opacity-50"
           >
-            取消
+            Cancelar
           </button>
           <button
             type="button"
@@ -98,7 +98,7 @@ const LogoutConfirmDialog = ({ onConfirm, onClose }: {
             disabled={submitting}
             className="min-h-11 rounded-lg bg-[var(--accent)] px-4 py-2 text-sm text-white shadow-[0_0_0_1px_var(--accent)] transition-colors hover:bg-[var(--accent-strong)] disabled:cursor-not-allowed disabled:opacity-60"
           >
-            {submitting ? '正在退出...' : '确认退出'}
+            {submitting ? 'Saindo...' : 'Confirmar saída'}
           </button>
         </div>
       </div>
@@ -256,7 +256,7 @@ function WorkspaceShell({ user }: { user: CurrentUser }) {
   }, [user?.appearanceTheme])
 
   useEffect(() => {
-    document.title = activeDocumentTitle || activeKnowledgeBaseTitle || '知识库'
+    document.title = activeDocumentTitle || activeKnowledgeBaseTitle || 'Base de conhecimento'
   }, [activeDocumentTitle, activeKnowledgeBaseTitle])
 
   useEffect(() => {
@@ -303,7 +303,7 @@ function WorkspaceShell({ user }: { user: CurrentUser }) {
   const downloadNativeDocument = useCallback(async (docId: string) => {
     try {
       const response = await apiFetch(`/native-transfer/document/${docId}/export`)
-      if (!response.ok) throw new Error(await responseError(response, 'Doco 导出失败'))
+      if (!response.ok) throw new Error(await responseError(response, 'Falha na exportação Doco'))
       const disposition = response.headers.get('Content-Disposition') || ''
       const match = disposition.match(/filename\*=UTF-8''([^;]+)/)
       const url = URL.createObjectURL(await response.blob())
@@ -313,7 +313,7 @@ function WorkspaceShell({ user }: { user: CurrentUser }) {
       link.click()
       URL.revokeObjectURL(url)
     } catch (error) {
-      setTransferError(error instanceof Error ? error.message : 'Doco 导出失败')
+      setTransferError(error instanceof Error ? error.message : 'Falha na exportação Doco')
     }
   }, [])
 
@@ -326,9 +326,9 @@ function WorkspaceShell({ user }: { user: CurrentUser }) {
     if (importFormat === 'doco') {
       try {
         const currentDocId = location.pathname.startsWith('/doc/') ? location.pathname.slice(5) : ''
-        if (!currentDocId) throw new Error('请先打开一个文档，再导入单文档 Doco 包')
+        if (!currentDocId) throw new Error('Abra um documento antes de importar um pacote Doco de documento único')
         const pathResponse = await apiFetch(`/docs/${currentDocId}/path`)
-        if (!pathResponse.ok) throw new Error(await responseError(pathResponse, '无法确定当前文档位置'))
+        if (!pathResponse.ok) throw new Error(await responseError(pathResponse, 'Não foi possível determinar a posição do documento atual'))
         const path = await pathResponse.json()
         const form = new FormData()
         form.append('file', file)
@@ -336,11 +336,11 @@ function WorkspaceShell({ user }: { user: CurrentUser }) {
         if (path.folder_id) form.append('target_folder_id', String(path.folder_id))
         else form.append('target_kb_id', String(path.kb_id))
         const response = await apiFetch('/native-transfer/import', { method: 'POST', body: form })
-        if (!response.ok) throw new Error(await responseError(response, 'Doco 导入失败'))
+        if (!response.ok) throw new Error(await responseError(response, 'Falha na importação Doco'))
         const result = await response.json()
         if (result.document_ids?.[0]) navigate(`/doc/${result.document_ids[0]}`)
       } catch (error) {
-        setTransferError(error instanceof Error ? error.message : 'Doco 导入失败')
+        setTransferError(error instanceof Error ? error.message : 'Falha na importação Doco')
       }
     } else if (ext === 'md' || ext === 'markdown' || ext === 'txt') {
       const text = await file.text()
@@ -431,7 +431,7 @@ function WorkspaceShell({ user }: { user: CurrentUser }) {
   return (
     <div className="doco-app h-screen flex flex-col overflow-hidden">
       <header className="doco-app-header z-40 flex h-12 shrink-0 items-center px-4">
-        <Link to="/" className="doco-wordmark-link" aria-label="Doco 首页">
+        <Link to="/" className="doco-wordmark-link" aria-label="Página inicial do Doco">
           <DocoWordmark />
         </Link>
         <div className="ml-auto flex items-center text-sm text-gray-500">
@@ -441,8 +441,8 @@ function WorkspaceShell({ user }: { user: CurrentUser }) {
               type="button"
               onClick={() => setAccountMenuOpen(value => !value)}
               className="flex h-10 items-center gap-2 rounded-lg px-2 text-gray-600 transition-colors hover:bg-gray-100"
-              title="账户菜单"
-              aria-label="账户菜单"
+              title="Menu da conta"
+              aria-label="Menu da conta"
               aria-haspopup="menu"
               aria-expanded={accountMenuOpen}
             >
@@ -455,11 +455,11 @@ function WorkspaceShell({ user }: { user: CurrentUser }) {
               <ChevronDown size={14} />
             </button>
             {accountMenuOpen && (
-              <div className="doco-menu absolute right-0 top-full z-50 mt-2 w-64 rounded-xl p-2 shadow-lg" role="menu" aria-label="账户菜单">
-                <p className="px-2 pb-2 pt-1 text-xs font-medium text-gray-400">外观</p>
+              <div className="doco-menu absolute right-0 top-full z-50 mt-2 w-64 rounded-xl p-2 shadow-lg" role="menu" aria-label="Menu da conta">
+                <p className="px-2 pb-2 pt-1 text-xs font-medium text-gray-400">Aparência</p>
                 {([
-                  { value: 'simple', label: '冷感', description: '冷白蓝灰的现代编辑器风格' },
-                  { value: 'paper', label: '纸感', description: '暖白陶土的纸张阅读风格' },
+                  { value: 'simple', label: 'Frio', description: 'Estilo de editor moderno em branco frio e cinza-azulado' },
+                  { value: 'paper', label: 'Papel', description: 'Estilo de leitura em papel, branco quente e terracota' },
                 ] as const).map(option => (
                   <button
                     key={option.value}
@@ -485,7 +485,7 @@ function WorkspaceShell({ user }: { user: CurrentUser }) {
                   className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-800"
                 >
                   <Gauge size={16} />
-                  配额与用量
+                  Cotas e uso
                 </button>
                 <button
                   type="button"
@@ -494,7 +494,7 @@ function WorkspaceShell({ user }: { user: CurrentUser }) {
                   className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-800"
                 >
                   <KeyRound size={16} />
-                  API 管理
+                  Gerenciar API
                 </button>
                 <button
                   type="button"
@@ -503,7 +503,7 @@ function WorkspaceShell({ user }: { user: CurrentUser }) {
                   className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-800"
                 >
                   <LogOut size={16} />
-                  退出登录
+                  Sair
                 </button>
               </div>
             )}
@@ -516,7 +516,7 @@ function WorkspaceShell({ user }: { user: CurrentUser }) {
       >
         <button
           type="button"
-          aria-label="关闭侧边栏"
+          aria-label="Fechar barra lateral"
           aria-hidden={sidebarCollapsed}
           tabIndex={sidebarCollapsed ? -1 : 0}
           onClick={toggleSidebar}
@@ -532,7 +532,7 @@ function WorkspaceShell({ user }: { user: CurrentUser }) {
         />
         <button
           type="button"
-          aria-label="展开侧边栏"
+          aria-label="Abrir barra lateral"
           aria-controls="doco-sidebar"
           aria-expanded={!sidebarCollapsed}
           disabled={!sidebarCollapsed}
@@ -541,7 +541,7 @@ function WorkspaceShell({ user }: { user: CurrentUser }) {
         />
         <div
           role="separator"
-          aria-label="调整侧边栏宽度"
+          aria-label="Ajustar largura da barra lateral"
           aria-orientation="vertical"
           aria-valuemin={SIDEBAR_MIN_WIDTH}
           aria-valuemax={SIDEBAR_MAX_WIDTH}
@@ -558,11 +558,11 @@ function WorkspaceShell({ user }: { user: CurrentUser }) {
         <button
           type="button"
           onClick={toggleSidebar}
-          aria-label={sidebarCollapsed ? '展开侧边栏' : '收起侧边栏'}
+          aria-label={sidebarCollapsed ? 'Abrir barra lateral' : 'Recolher barra lateral'}
           aria-controls="doco-sidebar"
           aria-expanded={!sidebarCollapsed}
           className={`doco-sidebar-edge-toggle ${sidebarCollapsed ? 'is-collapsed' : ''}`}
-          title={sidebarCollapsed ? '展开侧边栏' : '收起侧边栏'}
+          title={sidebarCollapsed ? 'Abrir barra lateral' : 'Recolher barra lateral'}
         >
           <span className={`doco-sidebar-toggle-triangle ${sidebarCollapsed ? 'points-right' : 'points-left'}`} />
         </button>

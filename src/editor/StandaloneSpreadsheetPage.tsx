@@ -69,7 +69,7 @@ export const StandaloneSpreadsheetPage = ({
                 let message: { type?: string; requestId?: string; ok?: boolean; message?: string }
                 try { message = JSON.parse(payload) } catch { return }
                 if (message.type === 'doco:quota-error') {
-                    setLimitMessage(message.message || '电子表格已达到容量上限')
+                    setLimitMessage(message.message || 'A planilha atingiu o limite de capacidade')
                     return
                 }
                 if (message.type !== 'doco:save-result' || message.requestId !== saveRequestRef.current) return
@@ -111,7 +111,7 @@ export const StandaloneSpreadsheetPage = ({
         const beforeCharacters = countSpreadsheetVisibleCharacters(data.cells)
         const afterCharacters = countSpreadsheetVisibleCharacters(next.cells)
         if (afterCharacters > DOCUMENT_CHARACTER_LIMIT && afterCharacters >= beforeCharacters) {
-            setLimitMessage(`电子表格最多允许 ${DOCUMENT_CHARACTER_LIMIT.toLocaleString()} 个非空白可见字符`)
+            setLimitMessage(`A planilha permite no máximo ${DOCUMENT_CHARACTER_LIMIT.toLocaleString()} caracteres visíveis`)
             return
         }
 
@@ -119,7 +119,7 @@ export const StandaloneSpreadsheetPage = ({
         const beforeBytes = encoder.encode(JSON.stringify(data)).byteLength
         const afterBytes = encoder.encode(JSON.stringify(next)).byteLength
         if (afterBytes > YDOC_SNAPSHOT_BYTE_LIMIT && afterBytes >= beforeBytes && afterCharacters >= beforeCharacters) {
-            setLimitMessage('电子表格协同数据已达到 5 MiB 上限')
+            setLimitMessage('Os dados de colaboração da planilha atingiram o limite de 5 MiB')
             return
         }
 

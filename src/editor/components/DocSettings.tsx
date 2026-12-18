@@ -3,13 +3,13 @@ import { Settings, ListOrdered, Palette, Clock } from 'lucide-react'
 import { DocHistory } from './DocHistory'
 
 const BG_COLORS = [
-    { label: '默认白', value: '#ffffff' },
-    { label: '暖黄', value: '#fffbeb' },
-    { label: '淡青', value: '#f0fdfa' },
-    { label: '浅灰', value: '#f9fafb' },
-    { label: '淡蓝', value: '#eff6ff' },
-    { label: '淡紫', value: '#faf5ff' },
-    { label: '淡粉', value: '#fff1f2' },
+    { label: 'Branco padrão', value: '#ffffff' },
+    { label: 'Amarelo quente', value: '#fffbeb' },
+    { label: 'Ciano claro', value: '#f0fdfa' },
+    { label: 'Cinza claro', value: '#f9fafb' },
+    { label: 'Azul claro', value: '#eff6ff' },
+    { label: 'Lilás claro', value: '#faf5ff' },
+    { label: 'Rosa claro', value: '#fff1f2' },
 ]
 
 interface DocSettingsProps {
@@ -44,7 +44,7 @@ export function DocSettings({ docId, headingNumbered, onToggleNumbered, bgColor,
                 ref={btnRef}
                 onClick={() => setOpen(v => !v)}
                 className="p-1.5 rounded-md text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors"
-                title="文档设置"
+                title="Configurações do documento"
             >
                 <Settings size={16} />
             </button>
@@ -55,7 +55,7 @@ export function DocSettings({ docId, headingNumbered, onToggleNumbered, bgColor,
                     className="absolute right-0 top-full mt-2 w-64 bg-white rounded-xl border border-gray-200 shadow-lg z-50 py-2"
                 >
                     <div className="px-3 py-1.5 text-xs font-medium text-gray-400 uppercase tracking-wider">
-                        文档设置
+                        Configurações do documento
                     </div>
 
                     {/* 标题编号开关 */}
@@ -66,7 +66,7 @@ export function DocSettings({ docId, headingNumbered, onToggleNumbered, bgColor,
                         <ListOrdered size={16} className="text-gray-500 shrink-0" />
                         <div className="flex-1 text-left">
                             <div className="flex items-center gap-2">
-                                <span className="text-sm text-gray-700">标题多级编号</span>
+                                <span className="text-sm text-gray-700">Numeração de títulos</span>
                                 <kbd className="px-1 py-0.5 bg-gray-100 rounded text-gray-400 font-mono text-[10px]">⌘ ⌥ ⇧ J</kbd>
                             </div>
                         </div>
@@ -84,7 +84,7 @@ export function DocSettings({ docId, headingNumbered, onToggleNumbered, bgColor,
                         className="w-full flex items-center gap-3 px-3 py-2 hover:bg-gray-50 transition-colors"
                     >
                         <Clock size={16} className="text-gray-500 shrink-0" />
-                        <span className="text-sm text-gray-700">文档历史</span>
+                        <span className="text-sm text-gray-700">Histórico do documento</span>
                     </button>
 
                     {/* 分割线 */}
@@ -94,7 +94,7 @@ export function DocSettings({ docId, headingNumbered, onToggleNumbered, bgColor,
                     <div className="px-3 py-2">
                         <div className="flex items-center gap-2 mb-2">
                             <Palette size={16} className="text-gray-500" />
-                            <span className="text-sm text-gray-700">背景颜色</span>
+                            <span className="text-sm text-gray-700">Cor de fundo</span>
                         </div>
                         <div className="flex gap-1.5 flex-wrap">
                             {BG_COLORS.map(c => (

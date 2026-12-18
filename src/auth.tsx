@@ -88,7 +88,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
 
     if (!res.ok) {
       const data = await res.json().catch(() => ({}))
-      throw new Error(data.error || 'Google 登录失败')
+      throw new Error(data.error || 'Falha no login com Google')
     }
 
     const data = await res.json()
@@ -102,7 +102,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     })
     if (!res.ok) {
       const data = await res.json().catch(() => ({}))
-      throw new Error(data.error || '验证码发送失败')
+      throw new Error(data.error || 'Falha ao enviar o código')
     }
     return res.json()
   }, [])
@@ -114,7 +114,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     })
     if (!res.ok) {
       const data = await res.json().catch(() => ({}))
-      throw new Error(data.error || '邮箱登录失败')
+      throw new Error(data.error || 'Falha no login por e-mail')
     }
     const data = await res.json()
     setUser(data.user)
@@ -127,7 +127,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     })
     if (!res.ok) {
       const data = await res.json().catch(() => ({}))
-      throw new Error(data.error || '注册失败')
+      throw new Error(data.error || 'Falha ao cadastrar')
     }
     const data = await res.json()
     setUser(data.user)
@@ -140,7 +140,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     })
     if (!res.ok) {
       const data = await res.json().catch(() => ({}))
-      throw new Error(data.error || '登录失败')
+      throw new Error(data.error || 'Falha no login')
     }
     const data = await res.json()
     setUser(data.user)
@@ -159,7 +159,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     })
     if (!res.ok) {
       const data = await res.json().catch(() => ({}))
-      throw new Error(data.error || '外观设置保存失败')
+      throw new Error(data.error || 'Falha ao salvar a aparência')
     }
     const data = await res.json()
     setUser(data.user)

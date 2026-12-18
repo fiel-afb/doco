@@ -73,7 +73,7 @@ export const DocoTextEditor = forwardRef<DocoTextEditorRef, DocoTextEditorProps>
     defaultValue,
     format = 'tiptap-json',
     editable = true,
-    placeholder = '输入 / 唤起菜单，或直接开始写作...',
+    placeholder = 'Digite / para abrir o menu, ou comece a escrever...',
     onChange,
     onReady,
     onBlur,
@@ -122,13 +122,13 @@ export const DocoTextEditor = forwardRef<DocoTextEditorRef, DocoTextEditorProps>
     )(src, attachmentId), [])
 
     const reportError = useCallback((error: unknown) => {
-        const normalized = error instanceof Error ? error : new Error(String(error || '编辑器操作失败'))
+        const normalized = error instanceof Error ? error : new Error(String(error || 'Falha na operação do editor'))
         onErrorRef.current?.(normalized)
         if (!onErrorRef.current) setLimitMessage(normalized.message)
     }, [])
 
     const handleLimit = useCallback((limit: number) => {
-        setLimitMessage(`正文最多允许 ${limit.toLocaleString()} 个非空白可见字符`)
+        setLimitMessage(`O texto permite no máximo ${limit.toLocaleString()} caracteres visíveis`)
     }, [])
 
     const extensions = useMemo(() => {
@@ -336,7 +336,7 @@ export const DocoTextEditor = forwardRef<DocoTextEditorRef, DocoTextEditorProps>
 
                 {showStatusBar && (
                     <div className="doco-text-editor-status" aria-live="polite">
-                        <span>{characterCount.toLocaleString()} 字</span>
+                        <span>{characterCount.toLocaleString()} caracteres</span>
                         {characterLimit !== false && <span> / {characterLimit.toLocaleString()}</span>}
                         {limitMessage && <span className="doco-text-editor-error" role="alert">{limitMessage}</span>}
                     </div>
